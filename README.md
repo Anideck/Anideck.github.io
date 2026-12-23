@@ -7,15 +7,6 @@
 
 **Сайт:** https://anideck.github.io/ · **Скачать:** [Releases](../../releases) · **Telegram:** https://t.me/anideck_app
 
-| Android TV | Windows |
-|---|---|
-| ![Главная на ТВ](docs/screens/tv-0-home.webp) | ![Главная на ПК](docs/screens/pc-0-home.webp) |
-| ![Карточка тайтла на ТВ](docs/screens/tv-3-card.webp) | ![Карточка тайтла на ПК](docs/screens/pc-3-card.webp) |
-
-| Планшет | Телефон |
-|---|---|
-| ![Главная на планшете](docs/screens/tablet-0-home.webp) | <img src="docs/screens/phone-0-home.webp" width="180" alt="Главная на телефоне"> <img src="docs/screens/phone-3-card.webp" width="180" alt="Карточка тайтла на телефоне"> |
-
 ## Что умеет
 
 - **Списки Shikimori** на всех устройствах: смотришь, а прогресс сам попадает в список.
