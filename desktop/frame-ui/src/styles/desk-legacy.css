@@ -1,0 +1,126 @@
+/* Старые стили Anideck для элементов внутри страницы настроек десктопа (.desk .ds).
+   Нужны, потому что сброс стилей десктопа лежит в слое base и перебивает слой frame, а в слое components он слабее.
+   Сгенерировано из base.css, settings.css и gem-* из anime.css. Новый код пишем на Tailwind, а не сюда. */
+@layer components {
+/* из base.css */
+.desk .ds #root {height:100%}
+.desk .ds :focus-visible {outline:2px solid var(--primary);outline-offset:2px}
+.desk .ds h1 {font-size:20px;line-height:1.2;margin:0;font-weight:600;letter-spacing:-.01em}
+.desk .ds h2 {font-size:15px;margin:24px 0 12px;font-weight:600}
+.desk .ds p {margin:0}
+.desk .ds .row {display:flex;align-items:center;gap:8px}
+.desk .ds .sp {flex:1}
+.desk .ds .sub {color:var(--muted-foreground);font-size:12px}
+.desk .ds .mono {font-family:var(--font-mono)}
+.desk .ds .ell {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.desk .ds .btn {display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 16px;border-radius:10px;background:var(--hover);font-size:13px;font-weight:600;white-space:nowrap;transition:background .15s,filter .15s}
+.desk .ds .btn:hover:not(:disabled) {background:var(--active)}
+.desk .ds .btn.primary {background:var(--primary);color:var(--primary-foreground)}
+.desk .ds .btn.primary:hover:not(:disabled) {background:var(--primary-hover)}
+.desk .ds .btn.danger {color:var(--danger)}
+.desk .ds .btn:disabled {opacity:.45}
+.desk .ds .btn.danger-solid {background:var(--danger);color:#1c0907}
+.desk .ds .btn.danger-solid:hover:not(:disabled) {filter:brightness(1.08)}
+.desk .ds .btn.sm {height:32px;padding:0 12px;border-radius:9px}
+.desk .ds .input {height:38px;padding:0 12px;border:1px solid var(--border);border-radius:10px;background:var(--input);min-width:0;transition:border-color .15s}
+.desk .ds .input:focus {border-color:var(--primary);outline:none}
+.desk .ds .badge {display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:6px;background:var(--active);font-size:11px;font-weight:600}
+.desk .ds .badge.ok {background:var(--primary-soft);color:var(--primary)}
+.desk .ds .badge.err {background:var(--danger-soft);color:var(--danger)}
+.desk .ds .badge.warn {background:var(--warn-soft);color:var(--warn)}
+.desk .ds .card {background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px}
+.desk .ds .list {display:flex;flex-direction:column;gap:10px}
+.desk .ds .state {padding:56px 24px;text-align:center;color:var(--muted-foreground)}
+.desk .ds .state h2 {color:var(--foreground);margin:0 0 6px}
+.desk .ds .state p {margin:0 0 16px}
+.desk .ds .bar {height:4px;border-radius:2px;background:var(--active);overflow:hidden}
+.desk .ds .bar>i {display:block;height:100%;background:var(--primary)}
+.desk .ds .spin {animation:spin 1s linear infinite}
+@keyframes spin {to{transform:rotate(360deg)}}
+.desk .ds .skel {animation:pulse 1.2s infinite alternate}
+@keyframes pulse {to{opacity:.5}}
+.desk .ds .link {color:var(--primary);text-decoration:underline}
+.desk .ds .icon-btn {display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;color:var(--text-3);transition:background .15s,color .15s}
+.desk .ds .icon-btn:disabled {opacity:.35;pointer-events:none}
+.desk .ds .icon-btn:hover {background:var(--hover);color:var(--foreground)}
+.desk .ds .icon-btn.on {background:var(--primary-soft);color:var(--primary)}
+.desk .ds .icon-btn.sm {width:30px;height:30px;border-radius:8px}
+.desk .ds .icon-btn.danger {color:var(--danger)}
+.desk .ds .modal {position:fixed;inset:0;background:var(--overlay);display:grid;place-items:center;z-index:50}
+.desk .ds video {width:100%;background:#000}
+/* из settings.css */
+.desk .ds button {height:40px;padding:0 12px;border-radius:9px;text-align:left;font-size:14px;color:var(--text-3);transition:background .12s,color .12s}
+.desk .ds button:hover {background:var(--muted);color:var(--foreground)}
+.desk .ds button.on {background:var(--primary-soft);color:var(--primary);font-weight:500}
+.desk .ds .sg+.sg {margin-top:28px}
+.desk .ds span {margin-left:10px;font-size:12px;font-weight:400;color:var(--muted-foreground)}
+.desk .ds .sc+.sc {margin-top:16px}
+.desk .ds .sc-block {padding:16px 20px}
+.desk .ds .sc-block+.sc-block {border-top:1px solid var(--border)}
+.desk .ds .sc-label {margin-bottom:10px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-foreground)}
+.desk .ds .sr+.sr, .desk .ds .sc-note+.sr, .desk .ds .sc-head+.sr {border-top:1px solid var(--border)}
+.desk .ds .sc-head+.sr {border-top:0}
+.desk .ds .sr-actions {display:inline-flex;gap:8px}
+.desk .ds .sr-actions .btn.danger {background:var(--danger-soft);color:var(--danger)}
+.desk .ds .sr-unit {font-size:12px;color:var(--muted-foreground)}
+.desk .ds .dd-btn {height:38px;min-width:150px;justify-content:space-between;border:0;background:var(--hover);border-radius:10px;font-weight:500}
+.desk .ds .dd-btn:hover {background:var(--active)}
+.desk .ds .input {border:0;background:var(--hover);height:38px;border-radius:10px}
+.desk .ds .input:focus {box-shadow:inset 0 0 0 1px var(--primary)}
+.desk .ds .seg {border:0;background:var(--muted);border-radius:10px}
+.desk .ds .seg button {height:32px;padding:0 14px}
+.desk .ds .btn {height:38px}
+.desk .ds .num {position:relative;display:inline-flex}
+.desk .ds .num input {width:92px;height:38px;padding:0 24px 0 12px;font-size:13px;font-weight:500;-moz-appearance:textfield;appearance:textfield}
+.desk .ds .num input::-webkit-inner-spin-button, .desk .ds .num input::-webkit-outer-spin-button {-webkit-appearance:none;margin:0}
+.desk .ds .num-col {position:absolute;right:4px;top:4px;bottom:4px;width:16px;display:flex;flex-direction:column;opacity:0;transition:opacity .12s}
+.desk .ds .num:hover .num-col, .desk .ds .num:focus-within .num-col {opacity:1}
+.desk .ds .num-col button {flex:1;min-height:0;display:grid;place-items:center;border-radius:4px;color:var(--muted-foreground)}
+.desk .ds .num-col button:hover:not(:disabled) {background:var(--primary-soft);color:var(--primary)}
+.desk .ds .hk-list {display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px}
+.desk .ds .hk {display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 4px 0 10px;border-radius:8px;background:var(--active);font-size:12px;font-weight:600}
+.desk .ds .hk button {display:grid;place-items:center;width:16px;height:16px;border-radius:50%;color:var(--muted-foreground);opacity:0}
+.desk .ds .hk:hover button, .desk .ds .hk button:focus-visible {opacity:1}
+.desk .ds .hk button:hover {background:var(--danger-soft);color:var(--danger)}
+.desk .ds .hk-add {display:inline-flex;align-items:center;justify-content:center;gap:6px;height:26px;min-width:26px;padding:0 8px;border:1px dashed var(--border-strong);border-radius:7px;font-size:11.5px;color:var(--muted-foreground)}
+.desk .ds .hk-add:hover:not(:disabled) {border-color:var(--primary);color:var(--primary)}
+.desk .ds .hk-add.on {border-style:solid;border-color:var(--primary);background:var(--primary-soft);color:var(--primary);font-weight:600}
+.desk .ds .hk-reset {display:grid;place-items:center;width:26px;height:26px;border-radius:7px;color:var(--muted-foreground)}
+.desk .ds .hk-reset:hover {background:var(--muted);color:var(--foreground)}
+.desk .ds .ml {display:flex;flex-direction:column;gap:8px}
+.desk .ds .mi {display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--input)}
+.desk .ds .mi.cur {border-color:var(--primary);background:var(--primary-soft)}
+.desk .ds .mi-main {flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left}
+.desk .ds .mi-main:disabled {cursor:default}
+.desk .ds .mi-dot {flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--border-strong);display:grid;place-items:center}
+.desk .ds .mi.cur .mi-dot {border-color:var(--primary)}
+.desk .ds .mi.cur .mi-dot::after {content:"";width:8px;height:8px;border-radius:50%;background:var(--primary)}
+.desk .ds .mi-name {font-size:13px;font-weight:600}
+.desk .ds .mi-meta {font-family:var(--font-mono);font-size:11px;color:var(--muted-foreground)}
+.desk .ds .mi-warn {display:block;margin-top:2px;font-size:11px;color:var(--warn)}
+.desk .ds .mi-act {display:flex;align-items:center;justify-content:flex-end;gap:10px;min-width:150px}
+.desk .ds .mi-prog {width:110px}
+.desk .ds .tr-item {padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--input)}
+.desk .ds .tr-item.off {opacity:.65}
+.desk .ds .tr-item .row {flex-wrap:wrap}
+.desk .ds .tr-grip {flex:none;color:var(--muted-foreground);cursor:grab}
+.desk .ds .tr-num {flex:none;width:18px;text-align:center;font-family:var(--font-mono);font-size:11px;color:var(--muted-foreground)}
+.desk .ds .tr-edit {display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.desk .ds .tr-edit label {display:flex;flex-direction:column;gap:4px}
+.desk .ds .tr-edit .row label {flex-direction:row;align-items:center}
+.desk .ds .icon-btn.danger {color:var(--danger)}
+.desk .ds .ck-report {display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.45;padding:4px 0}
+/* из anime.css (GemHelp) */
+.desk .ds .gem-help {display:flex;flex-direction:column;gap:10px}
+.desk .ds .gem-skill {display:flex;flex-direction:column;gap:10px}
+/* Токены Anideck, которых нет в палитре десктопа, собираем из неё: тема и акцент остаются едиными. */
+.desk .ds {
+  --primary-soft: color-mix(in srgb, var(--primary) 13%, transparent);
+  --primary-hover: color-mix(in srgb, var(--primary) 85%, white);
+  --danger: var(--destructive); --danger-soft: color-mix(in srgb, var(--destructive) 13%, transparent);
+  --warn: var(--warning); --warn-soft: color-mix(in srgb, var(--warning) 13%, transparent);
+  --hover: color-mix(in srgb, var(--foreground) 7%, transparent); --active: color-mix(in srgb, var(--foreground) 11%, transparent);
+  --border-strong: color-mix(in srgb, var(--foreground) 16%, transparent);
+  --text-2: color-mix(in srgb, var(--foreground) 82%, transparent); --text-3: var(--muted-foreground);
+}
+}

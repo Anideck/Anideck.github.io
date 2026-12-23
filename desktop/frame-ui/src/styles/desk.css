@@ -1,0 +1,226 @@
+/* Десктоп Anime365/Shikimori (features/desk): Tailwind 4 + палитра прототипа Lovable.
+   Изоляция от остального Anideck:
+   1) весь старый CSS Anideck лежит в слое `frame` (см. styles.css) — он слабее любых утилит Tailwind;
+   2) Tailwind подключён без глобального preflight: сброс стилей действует только внутри `.desk`;
+   3) токены палитры заданы на `.desk`, а не на :root, поэтому тема Anideck не затрагивается;
+   4) утилиты сканируются только в features/desk. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "tw-animate-css";
+@source "../features/desk";
+@source "../features/free";
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-mica: var(--mica);
+  --color-warning: var(--warning);
+  --color-scrim: var(--scrim);
+  --color-on-video: var(--on-video);
+  --color-glass: var(--glass);
+  --color-tab-active: var(--tab-active);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-success: var(--success);
+  --color-success-tint: var(--success-tint);
+  --color-episode-ink: var(--episode-ink);
+
+  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+.desk {
+  --background: oklch(0.167346659 0.013063523 129.378355428);
+  --foreground: oklch(0.921524295 0.024816024 121.928309896);
+  --card: oklch(0.217021980 0.019340987 135.304278301);
+  --popover: oklch(0.217021980 0.019340987 135.304278301);
+  --primary: oklch(0.598068096 0.151889071 144.276831727);
+  --primary-foreground: oklch(0.999999993 0.000000037 89.875563096);
+  --secondary: oklch(0.261097820 0.023060482 137.232238757);
+  --muted: oklch(0.261097820 0.023060482 137.232238757);
+  --muted-foreground: oklch(0.802279381 0.037378764 124.392549802);
+  --accent: oklch(0.391819256 0.071155356 149.294966760);
+  --border: oklch(0.308243047 0.025851614 136.106603436);
+  --input: oklch(0.308243047 0.025851614 136.106603436);
+  --ring: oklch(0.718487617 0.141675950 144.888746249);
+  --sidebar: oklch(0.217021980 0.019340987 135.304278301);
+  --mica: oklch(0.217021980 0.019340987 135.304278301);
+  --warning: oklch(0.770893210 0.146692019 66.982473179);
+  --warning-foreground: oklch(0.231581812 0.018411838 158.256387341);
+  --success: oklch(0.718487617 0.141675950 144.888746249);
+  --success-tint: oklch(0.318648550 0.054440434 147.497656593);
+  /* Плитка серии: в тёмной теме приглушённый зелёно-бирюзовый градиент и светлый номер (светлая мята остаётся только в светлой теме) */
+  --episode-start: oklch(0.3220 0.0407 164.68);
+  --episode-end: oklch(0.3274 0.0382 211.66);
+  --episode-ink: oklch(0.8816 0.0542 166.28);
+  --radius: 0.5rem;
+  --card-foreground: var(--foreground);
+  --popover-foreground: var(--foreground);
+  --secondary-foreground: var(--foreground);
+  --accent-foreground: var(--foreground);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--secondary);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --destructive: oklch(0.62 0.2 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --scrim: oklch(0 0 0 / 80%);
+  --on-video: oklch(1 0 0);
+  --glass: oklch(0.1 0.015 140 / 70%);
+  --tab-active: color-mix(in oklab, var(--foreground) 8%, transparent);
+  --hero-shade: linear-gradient(90deg, oklch(0.1 0.02 140 / 92%), oklch(0.1 0.02 140 / 50%) 42%, transparent 85%);
+  --hero-fade: linear-gradient(0deg, var(--background), transparent 65%);
+  --poster-fade: linear-gradient(0deg, oklch(0.08 0.015 140 / 85%), transparent);
+  --art-shadow: 0 12px 32px oklch(0 0 0 / 18%);
+  --episode-gradient: linear-gradient(125deg, var(--episode-start), var(--episode-end));
+  --chart-1: var(--success); --chart-2: var(--warning); --chart-3: oklch(0.727520509 0.092307874 203.450376289); --chart-4: var(--primary); --chart-5: var(--foreground);
+}
+[data-theme='light'] .desk {
+  --background: oklch(0.957274923 0.005809616 153.773862155);
+  --foreground: oklch(0.231581812 0.018411838 158.256387341);
+  --card: oklch(0.999999993 0.000000037 89.875563096);
+  --popover: oklch(0.999999993 0.000000037 89.875563096);
+  --primary: oklch(0.523432199 0.134659052 144.167224105);
+  --primary-foreground: oklch(0.999999993 0.000000037 89.875563096);
+  --secondary: oklch(0.924706608 0.025604416 145.364302560);
+  --muted: oklch(0.924706608 0.025604416 145.364302560);
+  --muted-foreground: oklch(0.399183725 0.021481269 152.925897178);
+  --accent: oklch(0.880942588 0.042707406 147.352310847);
+  --border: oklch(0.908515569 0.012017531 145.475615062);
+  --input: oklch(0.908515569 0.012017531 145.475615062);
+  --ring: oklch(0.629119894 0.154291525 144.203065740);
+  --sidebar: oklch(0.999999993 0.000000037 89.875563096);
+  --mica: oklch(0.999999993 0.000000037 89.875563096);
+  --warning: oklch(0.705512154 0.164641324 58.972288622);
+  --warning-foreground: oklch(0.231581812 0.018411838 158.256387341);
+  --success: oklch(0.523432199 0.134659052 144.167224105);
+  --success-tint: oklch(0.924706608 0.025604416 145.364302560);
+  --episode-start: oklch(0.818274332 0.091592284 167.793952159);
+  --episode-end: oklch(0.727520509 0.092307874 203.450376289);
+  --episode-ink: oklch(0.333393296 0.052569351 175.706009080);
+  --radius: 0.5rem;
+  --card-foreground: var(--foreground);
+  --popover-foreground: var(--foreground);
+  --secondary-foreground: var(--foreground);
+  --accent-foreground: var(--foreground);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--secondary);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --destructive: oklch(0.62 0.2 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --scrim: oklch(0 0 0 / 80%);
+  --on-video: oklch(1 0 0);
+  --glass: oklch(0.1 0.015 140 / 70%);
+  --tab-active: color-mix(in oklab, var(--foreground) 8%, transparent);
+  --hero-shade: linear-gradient(90deg, oklch(0.1 0.02 140 / 92%), oklch(0.1 0.02 140 / 50%) 42%, transparent 85%);
+  --hero-fade: linear-gradient(0deg, var(--background), transparent 65%);
+  --poster-fade: linear-gradient(0deg, oklch(0.08 0.015 140 / 85%), transparent);
+  --art-shadow: 0 12px 32px oklch(0 0 0 / 18%);
+  --episode-gradient: linear-gradient(125deg, var(--episode-start), var(--episode-end));
+  --chart-1: var(--success); --chart-2: var(--warning); --chart-3: var(--episode-end); --chart-4: var(--primary); --chart-5: var(--foreground);
+}
+
+@layer base {
+  .desk, .desk *, .desk ::before, .desk ::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid var(--border); }
+  .desk { font-family: var(--font-sans); font-size: 14px; line-height: 1.5; background: var(--background); color: var(--foreground); -webkit-font-smoothing: antialiased; }
+  .desk h1, .desk h2, .desk h3, .desk h4 { font-size: inherit; font-weight: inherit; line-height: inherit; }
+  .desk button, .desk input, .desk select, .desk textarea { font: inherit; color: inherit; letter-spacing: inherit; background: transparent; border-radius: 0; }
+  .desk button, .desk [role='button'], .desk select { cursor: pointer; }
+  .desk button:disabled { cursor: default; }
+  .desk a { color: inherit; text-decoration: inherit; }
+  .desk img, .desk svg, .desk video { display: block; max-width: 100%; }
+  .desk ol, .desk ul { list-style: none; }
+  .desk table { border-collapse: collapse; text-indent: 0; border-color: inherit; }
+  .desk [hidden] { display: none !important; }
+  .desk :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .desk input::placeholder { color: var(--muted-foreground); opacity: .8; }
+  /* Островок со старой разметкой Anideck (.btn, .input, .row, .sub, .gl-*, .fp-*…) внутри десктопа, например глоссарий и ИИ-правка на странице серии.
+     Сброс выше лежит в слое base и перебивает слой frame, поэтому внутри `.frame-scope` откатываем его: `revert-layer` возвращает значения из нижележащих слоёв,
+     то есть ровно те стили, которые у этих компонентов в окне «Субтитры серии». Специфичность выше, чем у сброса (.desk *), и правило стоит после него.
+     Новый код в островок не кладём: он нужен только пока эти компоненты не переписаны на Tailwind. */
+  .desk .frame-scope, .desk .frame-scope * { all: revert-layer; }
+}
+/* Токены Anideck, которых нет в палитре десктопа, собираем из неё (как для настроек, см. desk-legacy.css): акцент и тема остаются едиными. */
+.desk .frame-scope {
+  --surface: color-mix(in srgb, var(--foreground) 5%, transparent);
+  --primary-soft: color-mix(in srgb, var(--primary) 13%, transparent);
+  --primary-hover: color-mix(in srgb, var(--primary) 85%, white);
+  --danger: var(--destructive); --danger-soft: color-mix(in srgb, var(--destructive) 13%, transparent);
+  --warn: var(--warning); --warn-soft: color-mix(in srgb, var(--warning) 13%, transparent);
+  --hover: color-mix(in srgb, var(--foreground) 7%, transparent); --active: color-mix(in srgb, var(--foreground) 11%, transparent);
+  --border-strong: color-mix(in srgb, var(--foreground) 16%, transparent);
+  --text-2: color-mix(in srgb, var(--foreground) 82%, transparent); --text-3: var(--muted-foreground);
+  --font-mono: ui-monospace, SFMono-Regular, 'Cascadia Mono', Consolas, monospace;
+  font-size: 13px;
+}
+
+.desk .scroll-thin { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--foreground) 22%, transparent) transparent; }
+/* Горизонтальные ленты карточек (студия, персонажи, кадры): полоска тонкая, без стрелок и невидима, пока курсор не над лентой.
+   scrollbar-width/-color сбрасываем в auto, иначе Chromium игнорирует ::-webkit-scrollbar (в base.css они заданы для всех). */
+.desk .scroll-rail { scroll-behavior: smooth; scrollbar-width: auto; scrollbar-color: auto; }
+.desk .scroll-rail::-webkit-scrollbar { height: 6px; }
+.desk .scroll-rail::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+.desk .scroll-rail::-webkit-scrollbar-track { background: transparent; }
+.desk .scroll-rail::-webkit-scrollbar-thumb { border-radius: 3px; background-color: transparent; }
+.desk .scroll-rail:hover::-webkit-scrollbar-thumb { background-color: color-mix(in oklab, var(--foreground) 20%, transparent); }
+.desk .scroll-rail::-webkit-scrollbar-thumb:hover { background-color: color-mix(in oklab, var(--foreground) 38%, transparent); }
+.desk .tab-strip { scrollbar-width: none; scroll-behavior: smooth; }
+.desk .tab-strip::-webkit-scrollbar { display: none; }
+@keyframes desk-page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.desk .page-in { animation: desk-page-in .22s cubic-bezier(.2,.8,.2,1); }
+.desk .cinema-hero { position: relative; isolation: isolate; }
+.desk .cinema-hero::before, .desk .cinema-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.desk .cinema-hero::before { background: var(--hero-shade); }
+.desk .cinema-hero::after { background: var(--hero-fade); }
+.desk .poster-fade { background: var(--poster-fade); }
+.desk .poster-shadow { box-shadow: var(--art-shadow); }
+.desk .episode-rail { scroll-snap-type: x proximity; }
+.desk .episode-rail > * { scroll-snap-align: start; }
+.desk .section-heading { border-left: 3px solid var(--primary); padding-left: 12px; }
+.desk .episode-tile { background: var(--episode-gradient); color: var(--episode-ink); }
+.desk .sk { background: linear-gradient(90deg, var(--secondary), color-mix(in oklab, var(--secondary) 55%, var(--background)), var(--secondary)); background-size: 200% 100%; animation: desk-sk 1.2s linear infinite; }
+@keyframes desk-sk { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .desk .page-in, .desk .sk { animation: none; } .desk .scroll-thin, .desk .scroll-rail, .desk .tab-strip { scroll-behavior: auto; } }

@@ -1,0 +1,71 @@
+/* Раздел «Anime365» */
+.a365{display:flex;flex-direction:column;gap:18px;padding:20px 24px 40px;max-width:1280px;margin:0 auto;width:100%}
+.a365-note{padding:10px 14px;border-radius:10px;background:var(--muted);font-size:13px;line-height:1.45}
+.a365-note.err{background:var(--danger-soft);color:var(--danger)}
+.a365-note.warn{background:var(--warn-soft);color:var(--warn)}
+.a365-login{display:grid;gap:10px;max-width:420px}
+.a365-acc{display:flex;align-items:center;gap:10px}
+.a365-search{display:flex;align-items:center;gap:10px;max-width:560px}
+.a365-search .input{flex:1}
+.a365-h{margin:0 0 10px;font-size:15px;font-weight:600}
+.a365-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.a365-row{display:flex;gap:16px;overflow-x:auto;padding-bottom:6px}
+.a365-row .a365-card{flex:0 0 150px}
+.a365-card{position:relative;display:flex;flex-direction:column;gap:4px;text-align:left;min-width:0}
+.a365-card img,.a365-card .ph{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:var(--radius-sm);background:var(--muted);border:1px solid var(--border)}
+.a365-card:hover img{filter:brightness(1.08)}
+.a365-card-t{font-size:13px;font-weight:600}
+.a365-card-s{font-size:12px}
+.a365-card.cont .a365-ep-bar{position:absolute;left:0;right:0;top:calc(150px * 1.5 - 4px);margin:0 6px}
+
+.a365-series{display:flex;flex-direction:column;gap:18px}
+.a365-back{align-self:flex-start}
+.a365-head{display:flex;gap:20px;align-items:flex-start}
+.a365-poster{width:170px;flex:none;aspect-ratio:2/3;object-fit:cover;border-radius:var(--radius);background:var(--muted);border:1px solid var(--border)}
+.a365-info{display:flex;flex-direction:column;gap:10px;min-width:0}
+.a365-info h2{margin:0;font-size:22px}
+.a365-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.a365-types{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--border);border-radius:10px;background:var(--input);align-self:flex-start}
+.a365-seg-btn{height:28px;padding:0 12px;border-radius:7px;color:var(--text-3);font-size:13px;font-weight:500;white-space:nowrap}
+.a365-seg-btn:hover{color:var(--foreground)}
+.a365-seg-btn.on{background:var(--active);color:var(--foreground)}
+.a365-actions{display:flex;align-items:center;gap:12px}
+.a365-eps{display:flex;flex-direction:column;gap:4px}
+.a365-ep{display:flex;align-items:center;gap:6px;border-radius:10px;background:var(--card);border:1px solid var(--border)}
+.a365-ep.off{opacity:.5}
+.a365-ep.done .a365-ep-t{color:var(--text-3)}
+.a365-ep-main{position:relative;display:flex;align-items:center;gap:12px;flex:1;min-width:0;padding:10px 12px;text-align:left;border-radius:10px}
+.a365-ep-main:hover:not(:disabled){background:var(--hover)}
+.a365-ep-n{flex:none;min-width:34px;font-weight:700;color:var(--text-2);font-variant-numeric:tabular-nums}
+.a365-ep-t{flex:1;min-width:0}
+.a365-ep-pos{flex:none;font-size:12px;color:var(--text-3);font-variant-numeric:tabular-nums}
+.a365-ep-bar{position:absolute;left:12px;right:12px;bottom:3px;height:3px;border-radius:3px;background:var(--active);overflow:hidden}
+.a365-ep-bar i{display:block;height:100%;background:var(--primary)}
+.a365-ep-ck{margin-right:6px;color:var(--text-3)}
+.a365-ep-ck.on{color:var(--primary)}
+
+/* Плеер поверх приложения */
+.a365-player{position:fixed;inset:0;z-index:60;background:#000;color:#fff;display:flex;flex-direction:column}
+.a365-player.idle{cursor:none}
+.a365-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.a365-stage video{width:100%;height:100%;background:#000;outline:none}
+.a365-over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;background:rgba(0,0,0,.55);pointer-events:none}
+.a365-over.err{pointer-events:auto;background:rgba(0,0,0,.8)}
+.a365-over span{max-width:520px;color:#c9ccd1;line-height:1.45}
+.a365-over-act{display:flex;gap:10px;margin-top:6px}
+.a365-top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:10px 14px;background:linear-gradient(rgba(0,0,0,.75),transparent);transition:opacity .2s}
+.a365-player.idle .a365-top{opacity:0;pointer-events:none}
+.a365-title{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.a365-title span{font-size:12px;color:#c9ccd1}
+.a365-top-sp{flex:1}
+.a365-sel{height:32px;max-width:260px;color:var(--foreground)}
+.a365-sel.sm{max-width:110px}
+.a365-top .icon-btn{color:#fff}
+.a365-top .icon-btn:disabled{opacity:.35}
+@media (max-width:760px){.a365-head{flex-direction:column}.a365-poster{width:130px}}
+
+/* загрузка серий на диск */
+.a365-actions{flex-wrap:wrap}
+.a365-dl-st{flex:none;font-size:12px;color:var(--text-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.a365-dl-st.bad{color:var(--danger)}
+.a365-tm .p-qi{max-width:320px}

@@ -1,0 +1,26 @@
+/* Очередь: страница (карточки задач и превью) и дополнения виджета в сайдбаре */
+.q-sec{margin-top:22px}
+.q-h{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-foreground)}
+.q-h .n{padding:0 7px;border-radius:999px;background:var(--active);font-size:11px;letter-spacing:0}
+.q-card{display:flex;align-items:center;gap:14px;padding:12px 14px}
+.q-card.live{border-color:var(--primary)}
+.q-card.dim{opacity:.72}
+.q-card.queued{cursor:grab}
+.q-grip{flex:none;margin:0 -6px 0 -4px;color:var(--muted-foreground)}
+.q-thumb,.q-tile{flex:none;display:grid;place-items:center;border-radius:8px;overflow:hidden;background:var(--active);color:var(--muted-foreground)}
+.q-thumb{width:112px;aspect-ratio:16/9}.q-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.q-tile{width:44px;height:44px;border-radius:12px;background:var(--primary-soft);color:var(--primary)}
+.q-tile.err{background:var(--danger-soft);color:var(--danger)}
+.q-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.q-title{min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.q-count{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.q-prog{display:flex;align-items:center;gap:10px}.q-prog .bar{flex:1;margin:0}
+.q-pct{min-width:34px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.q-now{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+.q-now li{display:flex;align-items:center;gap:6px;min-width:0;color:var(--muted-foreground)}.q-now svg{flex:none;color:var(--primary)}
+.q-fail{gap:10px}
+.q-err{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.q-acts{flex:none;display:flex;gap:8px}
+.q-none{color:var(--muted-foreground)}
+.q-empty{max-width:440px;margin:40px auto 0}.q-empty p{margin:0 0 8px}
+.q-empty-ico{display:inline-grid;place-items:center;width:56px;height:56px;margin-bottom:14px;border-radius:16px;background:var(--primary-soft);color:var(--primary)}

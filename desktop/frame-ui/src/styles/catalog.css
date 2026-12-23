@@ -1,0 +1,112 @@
+/* Карточки: общие для главной, каталога папки и плейлиста.
+   Постер 16:9 с радиусом 10, бейджи сверху слева, длительность снизу справа, под постером — название и мета. */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px 10px}
+.vgrid.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.vgrid.cols3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vcard{position:relative;min-width:0;display:flex;flex-direction:column;gap:10px;text-align:left}
+.vcard.off{opacity:.55}
+.pw{position:relative}
+.vcard.stack .pw{margin-top:7px}
+.vcard.stack .pw::before{content:"";position:absolute;left:14px;right:14px;top:-7px;height:7px;border-radius:6px 6px 0 0;background:rgba(255,255,255,.14)}
+.vcard.stack .pw::after{content:"";position:absolute;left:7px;right:7px;top:-3px;height:5px;border-radius:6px 6px 0 0;background:rgba(255,255,255,.22);z-index:1}
+.poster{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--active);cursor:pointer;color:#fff;text-align:left}
+.poster img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.vcard:hover .poster img{transform:scale(1.03)}
+.poster .ph{width:100%;height:100%;background:var(--active)}
+.poster .ph.failed{display:grid;place-items:center;color:var(--muted-foreground)}
+.play-ovl{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.38);opacity:0;transition:opacity .15s}
+.play-ovl span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:#0c0d0e}
+.vcard:hover .play-ovl,.vrow:hover .play-ovl{opacity:1}
+.pbadges{position:absolute;left:8px;top:8px;right:46px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.pbadge{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:5px;background:var(--scrim);color:#fff;font-size:11px;font-weight:600}
+.pbadge.tr{color:#7fd8bd}
+.dur{position:absolute;right:8px;bottom:8px;display:inline-flex;align-items:center;gap:5px;padding:2px 7px;border-radius:5px;background:var(--scrim);color:#fff;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
+.poster .bar{position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0;background:rgba(255,255,255,.22)}
+.poster .bar>i{background:#7fd8bd}
+.pin-btn{position:absolute;right:8px;top:8px;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--scrim);color:#fff;opacity:0;transition:opacity .15s}
+.vcard:hover .pin-btn,.pin-btn:focus-visible{opacity:1}.pin-btn.on{opacity:1;background:#7fd8bd;color:#06251c}
+.vmeta{display:flex;align-items:flex-start;gap:6px}
+.vmeta>div:first-child{flex:1;min-width:0}
+.vtitle{font-weight:500;font-size:14px;line-height:1.35;color:var(--foreground);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+button.vlink{display:-webkit-box;max-width:100%;text-align:left;padding:0;background:none;border:0;cursor:pointer;font:inherit;font-weight:500;font-size:14px;line-height:1.35;color:var(--foreground)}
+button.vlink:hover{text-decoration:underline;text-underline-offset:3px;color:var(--primary)}
+.vsub,.vchan{margin-top:3px;font-size:13px;color:var(--muted-foreground);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vsub.ok{color:var(--primary)}
+.more{opacity:0;width:28px;height:28px;margin:-3px -6px 0 0;flex:none}.vcard:hover .more,.vrow:hover .more,.more:focus-visible,.more[aria-expanded='true']{opacity:1}
+/* Папка: тёмная плитка с иконкой (или обложка, если есть) */
+.poster.folder{background:var(--card);border:1px solid var(--border)}
+.poster.folder .fico{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted-foreground)}
+.poster.folder.has-cover{border:0}
+.vcard:hover .poster.folder{border-color:var(--border-strong)}
+.vcard:hover .poster.folder.has-cover{outline:2px solid var(--primary);outline-offset:-2px}
+
+/* Окно «Обложка из кадра» */
+
+.cp-back{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;background:var(--overlay)}
+.cp{width:min(760px,100%,calc((100vh - 240px) * 1.7778 + 32px));display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-lg);overflow:hidden}
+.cp-head{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 16px}
+.cp-head .tx{flex:1;min-width:0}.cp-h{font-weight:700;font-size:14px}
+.cp-sub{font-size:12px;color:var(--muted-foreground);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cp-ico{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;background:var(--primary-soft);color:var(--primary)}
+.cp-stage{position:relative;aspect-ratio:16/9;margin:0 16px;border-radius:12px;overflow:hidden;background:#000}
+.cp-stage video{display:block;width:100%;height:100%;max-height:none;border-radius:0;object-fit:contain;cursor:pointer}
+.cp-fail{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(0,0,0,.75);color:#fff;font-size:13px}
+.cp-seek{padding:8px 16px 0}
+.cp-ctl{display:flex;align-items:center;gap:2px;padding:2px 12px 12px}
+.cp-step{display:inline-flex;align-items:center;gap:2px;height:30px;padding:0 8px;border-radius:8px;color:var(--muted-foreground);font-family:var(--font-mono);font-size:11px;font-weight:600;transition:background .15s,color .15s}
+.cp-step:hover{background:var(--muted);color:var(--foreground)}
+.cp-play{display:grid;place-items:center;width:34px;height:34px;margin:0 4px;border-radius:50%;background:var(--primary-soft);color:var(--primary);transition:filter .15s}.cp-play:hover{filter:brightness(.95)}
+.cp-sp{flex:1}
+.cp-clock{display:flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:12px;color:var(--muted-foreground)}
+.cp-time{width:64px;height:28px;text-align:center;border:1px solid var(--border);border-radius:8px;background:var(--background);color:var(--foreground);font:inherit;font-weight:600}
+.cp-time:focus{outline:none;border-color:var(--primary)}
+.cp-foot{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--border)}
+.cp-hint{margin-left:6px;font-size:11px;color:var(--muted-foreground)}
+@media (max-width:700px){.cp-hint{display:none}}
+/* Перетаскивание */
+.vcard.dragging,.vrow.dragging,.trow.dragging{opacity:.4}
+.vcard.drop-target .poster{outline:2px dashed var(--primary);outline-offset:3px}
+.vrow.drop-target,.trow.drop-target{box-shadow:0 -2px 0 var(--primary)}
+.vcard[draggable='true'],.vrow[draggable='true'],.trow[draggable='true']{cursor:grab}
+
+/* Список */
+.vlist{display:flex;flex-direction:column;gap:8px}
+.vrow{display:grid;grid-template-columns:136px minmax(0,1fr) auto 120px auto;align-items:center;gap:16px;padding:8px 12px 8px 8px;border:1px solid var(--border);border-radius:12px;background:var(--card);transition:border-color .15s}
+.vrow:hover{border-color:var(--border-strong)}
+.vrow .poster{border-radius:8px}.vrow .dur{bottom:6px;right:6px}
+.vrow .vtitle{-webkit-line-clamp:1}
+.vrow .vtags{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.vrow .prog{height:4px}.vrow .acts{display:flex;gap:2px}
+.vrow .pin-btn{position:static;opacity:1;background:transparent;color:var(--muted-foreground);width:32px;height:32px}
+.vrow .pin-btn:hover{background:var(--hover);color:var(--foreground)}.vrow .pin-btn.on{color:var(--primary);background:var(--primary-soft)}
+.vrow .more{opacity:0;width:32px;height:32px;margin:0}
+.vrow.frow{grid-template-columns:36px minmax(0,1fr) auto;padding:10px 14px;text-align:left;width:100%}
+.frow .fi{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--active);color:var(--text-3)}
+.frow .nm{font-weight:500;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Скелетоны и пустые состояния */
+.sk-card{display:flex;flex-direction:column}.sk-line{height:12px;border-radius:6px;background:var(--active);margin-top:12px}.sk-line.s{width:55%}
+.empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:72px 24px;text-align:center;border:1px dashed var(--border-strong);border-radius:var(--radius);color:var(--muted-foreground)}
+.empty .ico{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--active);margin-bottom:8px}
+.empty h2{margin:0;color:var(--foreground);font-size:16px}.empty p{max-width:380px;font-size:13px}.empty .btn{margin-top:12px}
+.empty .row{justify-content:center;margin-top:12px}.empty .row .btn{margin-top:0}
+@media (max-width:900px){.vrow{grid-template-columns:104px minmax(0,1fr) auto}.vrow .vtags,.vrow .prog{display:none}}
+/* «Просмотрено»: галочка в углу кадра, кадр и название чуть приглушены, полоска прогресса полная */
+.wmark{position:absolute;left:8px;bottom:9px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--primary);color:var(--primary-foreground);pointer-events:none}
+.vrow .wmark{left:6px;bottom:7px}
+.is-done .poster img{opacity:.55}.is-done .vtitle{opacity:.72}
+
+/* Режим выбора нескольких видео: галочка в углу кадра, обводка у выбранного, панель действий внизу */
+.sel-cb{position:absolute;left:8px;top:8px;z-index:4;display:grid;place-items:center;width:22px;height:22px;padding:0;border-radius:7px;border:2px solid rgba(255,255,255,.9);background:rgba(12,13,14,.55);color:var(--primary-foreground);opacity:0;transition:opacity .12s,background .12s}
+.sel-cb:hover{background:rgba(12,13,14,.8)}
+.sel-cb.on{background:var(--primary);border-color:var(--primary)}
+.selecting .sel-cb,.sel-cb.on,.sel-cb:focus-visible{opacity:1}   /* галочки видны только в режиме выбора (кнопка «Выбрать», Ctrl/Shift+клик, меню) */
+.selecting .pbadges{opacity:0}   /* на время показа галочки значки языка и «закреплено» уступают ей место; у папок галочки нет, их значок «Папка» не трогаем */
+.btn.on{background:var(--primary-soft);color:var(--primary)}
+.is-selected .poster{outline:3px solid var(--primary);outline-offset:-3px}
+.is-selected .vtitle{color:var(--primary)}
+.selecting .poster,.selecting.trow{cursor:pointer}
+.selbar{position:fixed;left:50%;bottom:24px;width:max-content;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:8px;padding:8px 10px 8px 16px;border-radius:16px;background:var(--pop);border:1px solid var(--border);box-shadow:0 12px 36px rgba(0,0,0,.45);max-width:calc(100vw - 32px);flex-wrap:wrap;animation:selbar-in .16s ease-out}
+.selbar-n{margin-right:4px;white-space:nowrap}
+.selbar-sep{width:1px;align-self:stretch;margin:4px 2px;background:var(--border)}
+@keyframes selbar-in{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}

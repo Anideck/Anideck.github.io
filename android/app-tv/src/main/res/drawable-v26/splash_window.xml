@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Фон окна на старте (API 26+): цвет иконки приложения и сама адаптивная иконка по центру.
+     160dp — размер маски иконки (как в системной заставке Android 12: круг 160dp); тот же размер у StartupSplashOverlay,
+     поэтому при передаче от системной заставки к оверлею иконка не прыгает. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/ic_app_background" />
+    <item
+        android:width="160dp"
+        android:height="160dp"
+        android:gravity="center"
+        android:drawable="@drawable/ic_app" />
+</layer-list>

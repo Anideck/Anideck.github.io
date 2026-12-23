@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+: системная заставка. Иконка не задаётся — система берёт иконку приложения (адаптивную ic_app). -->
+    <style name="Theme.AniDeck.Launch" parent="Theme.ComposeTV">
+        <item name="android:windowBackground">@drawable/splash_window</item>
+        <item name="android:windowSplashScreenBackground">@color/ic_app_background</item>
+    </style>
+</resources>

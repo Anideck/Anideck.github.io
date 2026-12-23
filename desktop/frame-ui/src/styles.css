@@ -1,0 +1,13 @@
+@layer frame, theme, base, components, utilities;
+@import './styles/tokens.css' layer(frame);
+@import './styles/base.css' layer(frame);
+@import './styles/shell.css' layer(frame);
+@import './styles/ui.css' layer(frame);
+@import './styles/catalog.css' layer(frame);
+@import './styles/player.css' layer(frame);
+@import './styles/anime-player.css' layer(frame);
+@import './styles/settings.css' layer(frame);
+@import './styles/queue.css' layer(frame);
+@import './styles/youtube.css' layer(frame);
+@import './styles/anime.css' layer(frame);
+@import './styles/a365.css' layer(frame);

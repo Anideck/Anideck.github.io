@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Тема запуска MainActivity: тёмный брендовый фон + иконка вместо светлого фона общей темы
+         (из-за него в тёмной теме на старте мелькал белый экран). Фон один на обе темы приложения:
+         выбранная в настройках тема читается уже после старта процесса, а окно рисуется раньше. -->
+    <style name="Theme.AniDeck.Launch" parent="Theme.ComposeTV">
+        <item name="android:windowBackground">@drawable/splash_window</item>
+    </style>
+</resources>

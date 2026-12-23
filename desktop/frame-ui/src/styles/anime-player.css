@@ -1,0 +1,121 @@
+/* Плеер серий аниме (Anime365 и скачанные): тёмно-зелёная палитра прототипа, стеклянные панели, окна поверх видео.
+   Всё под .player.a3x, чтобы YouTube и обычные файлы остались со старым видом (player.css). */
+.player.a3x{--a3-fg:#e6ecd9;--a3-mut:#a9b39a;--a3-acc:#3fa65a;--a3-on-bg:#2b4a33;--a3-on-fg:#c4f3cf;--a3-sub:#8fd7a0;--a3-glass:rgba(22,28,18,.66);--a3-glass-solid:rgba(22,28,18,.93);--a3-pop:rgba(24,30,20,.92);--a3-bd:rgba(230,236,217,.12);--a3-deep:#0e120b;--a3-card:#1b2017;font-family:Inter,'Segoe UI',system-ui,sans-serif;color:var(--a3-fg)}
+
+/* верх: «← Название · Серия N» и текущая озвучка */
+.a3x .p-top{padding:20px 24px 40px;background:none}   /* без затенения сверху */
+.a3x .a3-crumb{display:flex;align-items:center;gap:8px;max-width:min(100%,960px);padding:5px 8px 5px 5px;border-radius:99px;background:var(--a3-glass-solid);border:1px solid var(--a3-bd);font-size:13px;pointer-events:auto}
+.a3x .a3-crumb button{display:flex;align-items:center;gap:8px;min-width:0;padding:6px 12px;border-radius:99px;color:var(--a3-fg);font-size:13px}
+.a3x .a3-crumb button:hover{background:rgba(255,255,255,.09)}
+.a3x .a3-crumb .a3-pill{display:flex;align-items:center;gap:6px;flex:0 1 auto;min-width:0;max-width:min(420px,45%);padding:5px 11px;border-radius:99px;background:var(--a3-on-bg);color:var(--a3-on-fg);font-size:12px;white-space:nowrap}
+.a3x .a3-crumb .a3-pill .a3-q{flex:none;font-weight:600}   /* качество не сокращается, сокращается только имя озвучки/источника */
+.a3x .a3-crumb .a3-pill .a3-q::before{content:'·';margin-right:6px;font-weight:400;opacity:.7}
+.a3x .a3-crumb>button{flex:1 1 auto}
+
+/* низ: перемотка и строка кнопок */
+.a3x .p-bottom{padding:64px 24px 18px;background:none}   /* без затенения снизу */
+.a3x .seek-played{background:var(--a3-acc)}
+.a3x .p-resume{background:var(--a3-on-bg);color:var(--a3-on-fg)}
+.a3-row-bar{display:flex;align-items:center;gap:2px;height:44px}
+.a3-row-bar .sp{flex:1}
+/* панель не перехватывает мышь пустыми местами (отступ над полосой, пробел между кнопками): там можно ухватить реплику и потянуть вверх */
+.a3x .p-bottom{pointer-events:none}
+.a3x .p-bottom>*{pointer-events:auto}
+.a3x .a3-row-bar{pointer-events:none}
+.a3x .a3-row-bar>*{pointer-events:auto}
+.a3x .a3-row-bar>.sp{pointer-events:none}
+.a3x.idle .p-bottom>*,.a3x.idle .a3-row-bar>*{pointer-events:none}   /* скрытая панель не ловит клики */
+.a3x .a3b{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--a3-fg);font:500 13px/1 Inter,'Segoe UI',system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+.a3x .a3b:hover:not(:disabled){background:rgba(255,255,255,.09)}
+.a3x .a3b.icon{width:40px;padding:0}
+.a3x .a3b.sm{height:32px;padding:0 10px}
+.a3x .a3b:disabled{opacity:.35;cursor:default}
+.a3x .a3b.on,.a3x .a3b.on:hover{background:var(--a3-on-bg);color:var(--a3-on-fg)}
+.a3x .a3-vols{display:flex;align-items:center;margin-left:4px}
+.a3x .a3-time{margin-left:8px;font-size:12px;color:#c9d3b8;font-variant-numeric:tabular-nums;white-space:nowrap}
+.a3x .a3-time i{font-style:normal}
+/* читаемость на светлых кадрах: мягкая тень только у текста и иконок, без подложки и блюра */
+.a3x .a3-row-bar .a3b,.a3x .a3-row-bar .a3-time{text-shadow:0 0 3px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.6)}
+.a3x .a3-row-bar .a3b svg{filter:drop-shadow(0 0 2px rgba(0,0,0,.6)) drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+
+/* всплывающие окна над панелью: одно открыто в каждый момент */
+.a3x .a3-pop{position:absolute;right:24px;bottom:96px;z-index:6;box-sizing:border-box;width:380px;max-width:calc(100% - 48px);max-height:calc(100% - 150px);overflow-y:auto;padding:14px;border-radius:16px;background:var(--a3-pop);border:1px solid rgba(230,236,217,.14);box-shadow:0 12px 40px rgba(0,0,0,.5);color:var(--a3-fg);animation:a3in .14s ease-out}
+@keyframes a3in{from{opacity:0;transform:translateY(6px)}}
+.a3x .a3-tracks{width:420px}.a3x .a3-subs{width:360px}.a3x .a3-quality{width:300px}.a3x .a3-speed{width:220px}
+.a3x .a3-h{margin:14px 2px 6px;color:var(--a3-mut);font:600 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.a3x .a3-h.first{margin-top:0}
+.a3x .a3-note{display:flex;align-items:center;gap:8px;padding:8px 10px;color:var(--a3-mut);font-size:12px;line-height:1.4}
+.a3x .a3-hint{margin:6px 10px 2px;color:var(--a3-mut);font-size:11px;line-height:1.4}
+.a3x .a3-row{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border:0;border-radius:10px;background:none;color:var(--a3-fg);font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.a3x .a3-row:hover{background:rgba(255,255,255,.07)}
+.a3x .a3-row.on{background:var(--a3-on-bg);color:var(--a3-on-fg)}
+.a3x .a3-row.static{cursor:default}
+.a3x .a3-row.a3-more,.a3x .a3-row.link{color:var(--a3-sub)}
+/* «Показать все»: раньше называлась .more и попадала под глобальное .more из catalog.css (opacity:0, 28×28), поэтому её не было видно */
+.a3x .a3-row.a3-more{justify-content:center;margin-top:4px;font-weight:600;border:1px dashed var(--a3-bd)}
+.a3x .a3-row.a3-more:hover{background:rgba(143,215,160,.12)}
+.a3x .a3-row.link{margin-top:8px}
+.a3x .a3-row small{margin-left:auto;color:var(--a3-mut);font-size:11px}
+.a3x .a3-row.on small{color:inherit;opacity:.8}
+.a3x .a3-tag{margin-left:auto;flex:none;padding:2px 7px;border-radius:99px;background:#2a3124;color:#b9c8a6;font-size:10px;white-space:nowrap}
+.a3x .a3-dot{flex:none;width:8px;height:8px;border-radius:99px;background:var(--a3-acc)}
+.a3x .a3-chk{flex:none}
+.a3x .a3-acc{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:6px;padding:8px 10px;border:0;border-radius:10px;background:var(--a3-card);color:var(--a3-fg);font:600 13px Inter,sans-serif;cursor:pointer}
+.a3x .a3-acc:hover{background:#222a1d}
+.a3x .a3-acc.has{color:var(--a3-sub)}
+.a3x .a3-acc small{display:inline-flex;align-items:center;gap:4px;color:var(--a3-mut);font-size:11px;font-weight:400}
+.a3x .a3-search{box-sizing:border-box;width:100%;height:34px;margin:6px 0;padding:0 10px;border:0;border-radius:10px;background:var(--a3-deep);color:var(--a3-fg);font:inherit;font-size:13px;outline:none}
+.a3x .a3-search::placeholder{color:var(--a3-mut)}
+.a3x .a3-search:focus{box-shadow:0 0 0 1px var(--a3-acc)}
+
+/* субтитры */
+.a3x .a3-head{display:flex;align-items:center;gap:10px}
+.a3x .a3-head b{flex:1;font-size:15px}
+.a3x .a3-now{margin:6px 0 0;color:var(--a3-sub);font-size:12px}
+.a3x .a3-seg{display:flex;align-items:center;gap:2px;padding:3px;border-radius:10px;background:var(--a3-deep)}
+.a3x .a3-seg button{flex:1;min-width:34px;height:30px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--a3-mut);font:500 12px Inter,sans-serif;cursor:pointer;display:grid;place-items:center}
+.a3x .a3-seg button.on{background:var(--a3-on-bg);color:var(--a3-on-fg)}
+.a3x .a3-seg.step{flex:1}.a3x .a3-seg.step span{flex:2;text-align:center;font-size:12px}
+.a3x .a3-fl{display:flex;align-items:center;gap:10px;margin:8px 0}
+.a3x .a3-lbl{flex:none;width:96px;color:var(--a3-mut);font-size:12px}
+.a3x .a3-tgl{position:relative;flex:none;width:38px;height:22px;border:0;border-radius:999px;background:rgba(255,255,255,.18);cursor:pointer;transition:background .15s}
+.a3x .a3-tgl i{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.a3x .a3-tgl.on{background:var(--a3-acc)}.a3x .a3-tgl.on i{transform:translateX(16px)}
+.a3x .a3-mini{padding:5px 12px;border:0;border-radius:8px;background:rgba(255,255,255,.08);color:var(--a3-fg);font:500 12px Inter,sans-serif;cursor:pointer}
+.a3x .a3-mini:hover{background:rgba(255,255,255,.14)}
+.a3x .a3-subs .p-op{padding:2px 4px 6px;color:var(--a3-mut)}
+.a3x .a3-subs .p-op b{color:var(--a3-fg)}
+
+/* очередь: панель справа поверх видео */
+.a3x .a3-drawer{position:absolute;right:0;top:0;bottom:84px;z-index:6;box-sizing:border-box;width:360px;max-width:100%;display:flex;flex-direction:column;padding:18px 18px 0;background:#151a12;border-left:1px solid #2a3124;animation:a3in .14s ease-out}
+.a3x .a3-dh{display:flex;align-items:baseline;gap:8px}
+.a3x .a3-dh b{font-size:16px}.a3x .a3-dh span{flex:1;color:var(--a3-mut);font-size:13px}
+.a3x .a3-dh .a3b{align-self:center;height:30px;width:30px}
+.a3x .a3-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.a3x .a3-chips.small{margin:8px 0 12px}
+.a3x .a3-chip{height:30px;padding:0 12px;border:1px solid var(--a3-bd);border-radius:10px;background:var(--a3-glass);color:var(--a3-fg);font:500 12px Inter,sans-serif;cursor:pointer}
+.a3x .a3-chip:hover{background:rgba(255,255,255,.09)}
+.a3x .a3-chip.on{background:var(--a3-on-bg);color:var(--a3-on-fg)}
+.a3x .a3-chips.small .a3-chip{height:28px}
+.a3x .a3-list{flex:1;min-height:0;overflow-y:auto;padding-bottom:14px}
+.a3x .a3-card{display:flex;gap:10px;width:100%;padding:8px;margin-bottom:6px;border:1px solid transparent;border-radius:12px;background:none;color:var(--a3-fg);font-size:13px;text-align:left;cursor:pointer}
+.a3x .a3-card:hover{background:rgba(255,255,255,.05)}
+.a3x .a3-card.now{background:rgba(63,166,90,.14);border-color:rgba(63,166,90,.5)}
+.a3x .a3-th{position:relative;flex:none;display:grid;place-items:center;width:112px;height:63px;overflow:hidden;border-radius:8px;background:linear-gradient(135deg,#25402f,#33304d)}
+.a3x .a3-th em{font:600 22px Inter,sans-serif;font-style:normal;color:rgba(230,236,217,.75)}
+.a3x .a3-th i{position:absolute;left:0;bottom:0;height:3px;background:var(--a3-acc)}
+.a3x .a3-ci{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px;justify-content:center}
+.a3x .a3-ci b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.a3x .a3-ci small{color:var(--a3-mut);font-size:11px}
+.a3x .a3-badge{display:inline-flex;align-items:center;gap:3px;margin-top:2px;color:var(--a3-sub);font-size:11px}
+
+/* «Далее» */
+.a3x .a3-next{position:absolute;right:24px;bottom:104px;z-index:5;display:flex;align-items:center;gap:12px;box-sizing:border-box;width:340px;max-width:calc(100% - 48px);padding:12px 14px;border-radius:16px;background:var(--a3-glass-solid);border:1px solid var(--a3-bd);box-shadow:0 8px 28px rgba(0,0,0,.4);animation:a3in .2s ease-out}
+.a3x .a3-next-t{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px;font-size:13px}
+.a3x .a3-next-t b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.a3x .a3-next-t small{color:var(--a3-mut);font-size:11px}
+
+/* Блюр (backdrop-filter) поверх идущего видео пересчитывается на каждом кадре: при программном рендеринге (нет GPU) это главный тормоз плеера, поэтому панели непрозрачные. */
+.a3x .a3-skip{position:absolute;right:24px;bottom:180px;z-index:5;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:1px solid var(--a3-bd);border-radius:12px;background:var(--a3-glass-solid);color:var(--a3-fg);font:600 13px/1 Inter,'Segoe UI',system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.4)}
+.a3x .a3-skip:hover{filter:brightness(1.15)}
+.a3x .a3b.a3-fixed{cursor:default;pointer-events:none;opacity:.75}   /* качество скачанной серии: просто подпись, выбирать нечего */

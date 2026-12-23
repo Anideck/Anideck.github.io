@@ -1,0 +1,21 @@
+# секреты и ключи подписи: никогда в репозиторий
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore.properties
+local.properties
+.env
+.env.*
+*.pem
+*.key
+# сборка и окружение
+build/
+.gradle/
+node_modules/
+dist/
+.idea/
+.vscode/
+.wrangler/
+__pycache__/
+*.log

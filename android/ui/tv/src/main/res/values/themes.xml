@@ -1,0 +1,7 @@
+<resources>
+
+    <style name="Theme.ComposeTV" parent="android:Theme.Material">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">#F0F2F0</item>
+    </style>
+</resources>
