@@ -2,9 +2,15 @@
   "version": "2.6.3",
   "publishedAt": "2026-12-24T00:00:00Z",
   "notes": [
-    "первый релиз"
+    "Первый релиз тв"
   ],
   "artifacts": {
+    "tv": {
+      "url": "https://github.com/Anideck/Anideck.github.io/releases/download/tv-v2.6.3/app-tv-release.apk",
+      "sha256": "353d17a171fcd023840010aa1332e91dd7b76db9500fae376c160aed4b31c8f5",
+      "version": "2.6.3",
+      "sizeBytes": 18523171
+    },
     "phone": {
       "url": "https://github.com/Anideck/Anideck.github.io/releases/download/phone-v2.6.3/app-phone-release.apk",
       "sha256": "b9e37f2783e36614bf034765a6b07318da422cb2e45deb09b52a9adfb1dc95fd",
@@ -12,5 +18,13 @@
       "sizeBytes": 19114541
     }
   },
-  "history": []
+  "history": [
+    {
+      "version": "2.6.3",
+      "publishedAt": "2026-12-24T00:00:00Z",
+      "notes": [
+        "первый релиз"
+      ]
+    }
+  ]
 }
