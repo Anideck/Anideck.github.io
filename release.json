@@ -26,5 +26,19 @@
         "первый релиз"
       ]
     }
-  ]
+  ],
+  "desktop": {
+    "version": "1.2.2",
+    "publishedAt": "2026-12-24T00:00:00Z",
+    "notes": [
+      "Первый релиз пк"
+    ],
+    "installer": {
+      "url": "https://github.com/Anideck/Anideck.github.io/releases/download/pc-v1.2.2/Anideck-pc-1.2.2.zip",
+      "sha256": "654e91274a6235ec6a1202efe4622461f22a14adc2661968581e4c3790525dd7",
+      "version": "1.2.2",
+      "sizeBytes": 186127402
+    },
+    "history": []
+  }
 }
