@@ -132,7 +132,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #12
 </style>
 <link rel="canonical" href="https://anideck.github.io/">
 <meta property="og:url" content="https://anideck.github.io/">
-<meta name="x-build" content="ae1165bdb4db">
+<meta name="x-build" content="9547e43b56ab">
 </head>
 <body>
 <a class="skip" href="#features">К содержимому</a>
@@ -294,7 +294,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   const t=$('#sha-'+b.dataset.k).textContent;try{navigator.clipboard.writeText(t);b.textContent='Скопировано'}catch(_){b.textContent='Выделите вручную'}setTimeout(()=>{b.textContent='Копировать'},1800)});
 load();
 /* Telegram: вставь ссылку, например 'https://t.me/anideck'. Пока пусто, все ссылки на Telegram скрыты. */
-const TG='';
+const TG='https://t.me/anideck_app';
 document.querySelectorAll('[data-tg]').forEach(a=>{if(safeUrl(TG)){a.href=TG;a.target='_blank';a.rel='noopener';a.hidden=false}else{a.removeAttribute('href');if(a.hasAttribute('data-tg-hide'))a.hidden=true}});
 })();
 </script>
