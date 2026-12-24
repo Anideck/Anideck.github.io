@@ -1,0 +1,16 @@
+{
+  "version": "2.6.3",
+  "publishedAt": "2026-12-24T00:00:00Z",
+  "notes": [
+    "первый релиз"
+  ],
+  "artifacts": {
+    "phone": {
+      "url": "https://github.com/Anideck/Anideck.github.io/releases/download/phone-v2.6.3/app-phone-release.apk",
+      "sha256": "b9e37f2783e36614bf034765a6b07318da422cb2e45deb09b52a9adfb1dc95fd",
+      "version": "2.6.3",
+      "sizeBytes": 19114541
+    }
+  },
+  "history": []
+}
