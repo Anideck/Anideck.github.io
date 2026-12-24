@@ -1,0 +1,327 @@
+<!doctype html>
+<!--
+  Anideck — публичная страница (HTML + папка img/ (скрины в WebP, ленивая загрузка); внешних ресурсов нет).
+  Источник: relay/site/public.html. После правки: node tools/embed-site.mjs (или «замена HTML» в release_tool).
+  КОНТРАКТ С WORKER (сохранён):
+    - GET api/public/release -> { version, publishedAt, notes, artifacts:{tv,phone}, history, desktop:{version, publishedAt, notes, installer:{version,url,sizeBytes,sha256}, history} }; 404 = релиза ещё нет.
+    Android и Windows выпускаются отдельно, у каждого своя версия; кнопка «Скачать для ПК» берёт desktop.installer.
+    - window.__SITE__ {hero:{badge,title,subtitle}, features:[{title,desc}], faq:[{q,a}]} вставляется Worker-ом в конец head
+      и применяется через textContent. Если __SITE__ пуст, остаётся статический текст ниже (он нужен для SEO).
+  ЧТО ЗАПОЛНИТЬ (искать [КВАДРАТНЫЕ СКОБКИ] и TODO):
+    - canonical и og:image добавить в <head>, контакт в подвал. При правке FAQ обновляйте и блок FAQPage в JSON-LD.
+  Скрины: img/*.webp (лёгкие, для строки устройств) и img/full/*.webp (для лайтбокса, грузятся по клику).
+  Telegram: задать ссылку в константе TG (в конце страницы); пока она пустая, ссылки на Telegram скрыты.
+-->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anideck — аниме на русском для Android TV, телефона и ПК со списками Shikimori</title>
+<meta name="description" content="Anideck: каталог, плеер и списки Shikimori на Android TV, телефоне, планшете и ПК. Озвучка и сабы на выбор, вход по QR, субтитры с Whisper на ПК.">
+<meta name="theme-color" content="#2e7d32">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Anideck">
+<meta property="og:title" content="Anideck — аниме на русском для Android TV, телефона и ПК со списками Shikimori">
+<meta property="og:description" content="Anideck: каталог, плеер и списки Shikimori на Android TV, телефоне, планшете и ПК. Озвучка и сабы на выбор, вход по QR, субтитры с Whisper на ПК.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230E1410'/%3E%3Cpath d='M14 76 30 24h10l16 52h-10l-4-13H28l-4 13zm17-22h9l-4.5-15z' fill='%233C9E4A'/%3E%3Cpath d='M58 24h12c14 0 22 10 22 26s-8 26-22 26H58zm10 14v24l14-12z' fill='%23E3EAE1'/%3E%3C/svg%3E">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Anideck", "applicationCategory": "MultimediaApplication", "operatingSystem": "Android TV, Android, Windows", "inLanguage": ["ru", "uk", "en"], "description": "Приложение для просмотра аниме: каталог и списки Shikimori, видео из внешних источников с озвучками и сабами. Android TV, телефон, планшет и Windows."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Это бесплатно?", "acceptedAnswer": {"@type": "Answer", "text": "Да, Anideck бесплатный и без рекламы. Anime365 — сторонний сервис со своими условиями, для него нужен свой аккаунт. Бесплатные источники работают без аккаунта."}}, {"@type": "Question", "name": "Какие нужны устройства?", "acceptedAnswer": {"@type": "Answer", "text": "ТВ: Android TV 5.0 и новее. Телефон и планшет: Android 6.0 и новее, 64-битный ARM (почти все устройства с 2017 года). ПК: Windows 10 или новее, 64-бит. Видеокарта не обязательна: Whisper работает и на процессоре, на NVIDIA быстрее."}}, {"@type": "Question", "name": "Это официальный клиент Shikimori?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Anideck — неофициальный клиент: списки, прогресс и оценки берутся из вашего аккаунта на shikimori.one. Видео приходит из сторонних источников, приложение его не хранит и не раздаёт. Проект не связан с Shikimori и этими источниками."}}, {"@type": "Question", "name": "Нужен ли аккаунт Shikimori?", "acceptedAnswer": {"@type": "Answer", "text": "Да, нужен. Anideck построен вокруг Shikimori: списки, прогресс, оценки и отметки о просмотре живут в вашем аккаунте. Без входа можно только открыть список по нику (режим чтения, с ограничениями), синхронизации в нём нет. Войти можно через сайт Shikimori: на ТВ и ПК по QR с телефона, на телефоне и планшете по ссылке в браузере, где вы уже вошли."}}, {"@type": "Question", "name": "Откуда берётся видео?", "acceptedAnswer": {"@type": "Answer", "text": "Из Anime365 (нужен ваш аккаунт): у него самое полное покрытие русской озвучки, плюс украинская и английская озвучка, сабы RU, UA, EN, JP и оригинал. Бесплатные AniLiberty и AnimeVost стабильные, но не покрывают весь каталог. Украинские озвучки и сабы есть в бесплатных AnimeON, Mikai и Unimay: покрытие почти полное, но не стопроцентное. Все источники работают на всех устройствах. Не хватает нужной озвучки или тайтла? Напишите в Telegram-группе: посмотрим, получится ли добавить источник."}}, {"@type": "Question", "name": "Что нужно для субтитров на ПК?", "acceptedAnswer": {"@type": "Answer", "text": "Whisper работает локально, без ключей. Перевод идёт через бесплатные Google и MyMemory, для DeepL и ИИ-правки нужны свои ключи. Модели Whisper скачиваются отдельно (от 150 МБ)."}}, {"@type": "Question", "name": "Что с приватностью?", "acceptedAnswer": {"@type": "Answer", "text": "Сейчас приложения ничего не отправляют: ни статистику, ни названия тайтлов."}}, {"@type": "Question", "name": "Это безопасно и как обновляться?", "acceptedAnswer": {"@type": "Answer", "text": "Сверьте SHA-256 рядом с кнопкой скачивания. Новые версии приложение находит само: на Android предложит установить, на Windows поставит при перезапуске. Zip для Windows без платной подписи издателя, поэтому SmartScreen покажет предупреждение."}}]}]</script>
+<style>
+body{margin:0;background:#fbfcfb}
+a{color:#2e7d32}
+.p{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#121612;line-height:1.5}
+.w{max-width:1100px;margin:0 auto;padding:0 28px;box-sizing:border-box}
+.s{padding-top:96px;padding-bottom:96px}
+.g{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.c{background:#f2f5f2;border-radius:28px;padding:36px;box-sizing:border-box;overflow:hidden}
+.k{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#2e7d32;margin:0 0 12px}
+h2{font-size:44px;line-height:1.1;font-weight:800;letter-spacing:-.03em;margin:0 0 16px}
+h3{font-size:24px;line-height:1.2;margin:0 0 10px;font-weight:700;letter-spacing:-.01em}
+.m{color:#55625a;margin:0}
+.b{display:inline-flex;align-items:center;min-height:48px;box-sizing:border-box;padding:0 28px;border-radius:999px;background:#2e7d32;color:#fff;font-weight:600;text-decoration:none}
+.b:hover{background:#256b29}
+.o{background:transparent;color:#2e7d32;box-shadow:inset 0 0 0 1.5px #2e7d32}
+.o:hover{background:#e6efe7}
+.t2{display:inline-block;margin:14px 6px 0 0;padding:4px 12px;border-radius:999px;background:#fff;color:#3f4b43;font-size:12px;font-weight:500}
+.aur{position:relative;overflow:hidden}
+.aur:before,.aur:after{content:"";position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none;animation:dr 20s ease-in-out infinite alternate}
+.aur:before{width:620px;height:620px;left:-140px;top:-160px;background:#a7e8a3}
+.aur:after{width:560px;height:560px;right:-120px;top:140px;background:#8fd8d0;animation-delay:-8s}
+.aur>*{position:relative;z-index:1}
+@keyframes dr{to{transform:translate(80px,60px) scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.aur:before,.aur:after{animation:none}}
+@media (max-width:520px){nav{gap:12px!important;font-size:13px!important}h1{font-size:42px!important}h2{font-size:32px}}
+.r{position:absolute;opacity:0;pointer-events:none}
+.qr{width:96px;height:96px;border-radius:12px;border:8px solid #fff;background:repeating-conic-gradient(#121612 0 25%,#fff 0 50%) 0 0/16px 16px}
+.cp{display:inline-block;margin:0 6px 6px 0;padding:6px 12px;border-radius:10px;background:#fff;font-size:13px;font-weight:500}
+.cp.on{background:#2e7d32;color:#fff}
+details{border-bottom:1px solid #dfe6e0;padding:20px 0}
+summary{cursor:pointer;font-size:19px;font-weight:600}
+.n{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:baseline;padding:20px 0;border-bottom:1px solid #dfe6e0}
+.row{display:flex;gap:20px;align-items:flex-end;justify-content:center;margin:16px auto 0;max-width:1044px}
+.dvc{margin:0;min-width:0;flex:var(--w) 1 0}
+.fr{position:relative;width:100%}
+.fr .frm{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.fr .sc{position:absolute;display:none;object-fit:cover;object-position:center top;background:#fff}
+.fr .sc.on{display:block;animation:fi .35s ease}
+@keyframes fi{from{opacity:.0}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:36px 0 12px}
+.tabs button{font:inherit;padding:10px 18px;border-radius:999px;border:0;background:#f2f5f2;font-size:15px;font-weight:500;cursor:pointer;color:#3f4b43;min-height:44px}
+.tabs button:hover{background:#e3ede4}
+.tabs button[aria-pressed=true]{background:#2e7d32;color:#fff}
+.tabs2{margin:0 0 16px;align-items:center}
+.tabs .gl{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8a968d;margin-right:4px}
+.tcap{min-height:96px;max-width:780px;margin:0 auto 12px;font-size:17px}
+.tcap strong{color:#121612;font-weight:600}
+.row.pconly .dvc:not(.d-pc){display:none}
+.dvc.nos{display:none}
+.row.pconly .d-pc{flex:none;width:min(100%,680px)}
+.d-phone .fr{aspect-ratio:204/424}
+.d-phone.land{--w:424!important}
+.d-phone.land .fr{aspect-ratio:424/204}
+.frml{display:none}.land .frml{display:block}.land .frmp{display:none}
+.dvc{transition:flex-grow .35s ease}
+@media (prefers-reduced-motion:reduce){.dvc{transition:none}}
+.fr.zm{cursor:zoom-in}
+.fr.zm:focus-visible{outline:2px solid #2e7d32;outline-offset:4px}
+#lb{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;position:fixed;inset:0;z-index:50;background:rgba(8,12,8,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;gap:10px}
+#lb img{max-width:96vw;max-height:calc(100vh - 92px);width:auto;height:auto;border-radius:10px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#lb .lbc{color:#dfe8e0;font-size:15px;margin:0}
+#lb button{position:absolute;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:28px;line-height:1;width:48px;height:48px;border-radius:50%;cursor:pointer}
+#lb button:hover{background:rgba(255,255,255,.26)}
+#lb .lbx{top:16px;right:16px}#lb .lbp{left:16px;top:50%}#lb .lbn{right:16px;top:50%}
+.sc.ph0.on{display:flex}
+.sc.ph0{align-items:center;justify-content:center;background:#eef2ee;color:#8a968d;font-size:13px}
+.dvc figcaption{margin-top:12px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#55625a}
+@media (max-width:760px){.row{flex-wrap:wrap;gap:24px 4%}.d-tv,.d-pc{flex:1 1 100%}.d-tablet{flex:230 1 0}.d-phone{flex:102 1 0}.d-phone.land{flex:212 1 0}}
+.inst{max-width:820px;margin-top:32px}
+.inst ol{margin:12px 0 0;padding-left:22px}
+[hidden]{display:none!important}
+.pc{display:flex;flex-direction:column}
+.sha{margin-top:16px;font-size:12px;color:#55625a;word-break:break-all}
+.sha code{font-family:ui-monospace,Consolas,monospace}
+.cpy{margin-left:8px;border:0;background:#fff;border-radius:8px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer;min-height:32px}
+.b[aria-disabled=true]{background:#c9d4cb;color:#55625a;pointer-events:none}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:#fff;padding:8px 12px;z-index:9;border-radius:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #121612;outline-offset:2px}
+
+.u1{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:20px;padding-bottom:20px}
+.u2{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.u3{color:#2e7d32}
+.u4{display:flex;flex-wrap:wrap;gap:24px;font-size:15px}
+.u5{color:#3f4b43;text-decoration:none}
+.u6{padding-top:24px;padding-bottom:24px;text-align:center}
+.u7{font-size:64px;line-height:1.04;font-weight:800;letter-spacing:-.04em;margin:0 auto 20px;max-width:880px;text-wrap:balance}
+.u8{font-size:20px;max-width:640px;margin:0 auto 32px}
+.u9{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.u10{padding-top:56px;padding-bottom:0;text-align:center}
+.u11{margin-bottom:32px}
+.u12{margin-top:36px;min-height:24px}
+.u13{display:inline;color:#8a968d;font-size:13px}
+.u14{margin-top:40px}
+.u15{margin-bottom:16px}
+.u16{margin-top:8px}
+.u17{padding-top:0}
+.u18{margin-top:24px}
+.u19{margin-top:24px;border-top:1px solid #dfe6e0}
+.u20{padding:24px 0}
+.u21{margin-top:24px;max-width:820px}
+.u22{margin-top:12px}
+.u23{padding-top:32px;padding-bottom:48px;border-top:1px solid #dfe6e0;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+</style>
+<link rel="canonical" href="https://anideck.github.io/">
+<meta property="og:url" content="https://anideck.github.io/">
+<meta name="x-build" content="86a7acc1c3e9">
+</head>
+<body>
+<a class="skip" href="#features">К содержимому</a>
+<div class="p">
+
+<div class="aur">
+<header class="w u1">
+<div class="u2"><span>Ani</span><span class="u3">deck</span></div>
+<nav class="u4">
+<a class="u5" href="#features">Возможности</a>
+<a class="u5" href="#platforms">Платформы</a>
+<a class="u5" href="#faq">Вопросы</a>
+<a class="u5" data-tg data-tg-hide href="#" hidden>Telegram</a>
+</nav>
+</header>
+
+<section class="w u6">
+<p class="k" id="heroBadge">Данные из Shikimori. Плеер и источники — на выбор.</p>
+<h1 class="u7" id="heroTitle">Anideck — твоё приложение для просмотра аниме</h1>
+<p class="m u8" id="heroLead">Весь каталог, персонажи и синхронизация твоих списков работают через Shikimori, а видео подтягивается из внешних источников с кучей озвучек и сабов. Смотри на ТВ, ПК, телефоне и планшете, скачивай серии и не думай об учёте.</p>
+<div class="u9"><a class="b" href="#platforms">Выбрать устройство</a><a class="b o" href="#features">Все возможности</a></div>
+</section>
+<section id="screens" class="w u10">
+<p class="k">Anideck на четырёх экранах</p>
+<h2>Так выглядит Anideck</h2>
+<div class="tabs" role="group" aria-label="Экраны приложения"><button type="button" data-t="0" aria-pressed="true">Главная</button><button type="button" data-t="1" aria-pressed="false">Каталог</button><button type="button" data-t="2" aria-pressed="false">Мои списки</button><button type="button" data-t="3" aria-pressed="false">Карточка тайтла</button><button type="button" data-t="4" aria-pressed="false">Детали</button><button type="button" data-t="5" aria-pressed="false">Персонаж</button><button type="button" data-t="6" aria-pressed="false">Озвучка и сабы</button><button type="button" data-t="7" aria-pressed="false">Скачивание серий</button></div>
+<div class="tabs tabs2" role="group" aria-label="Только на ПК"><span class="gl">Только на ПК</span><button type="button" data-t="8" aria-pressed="false">Субтитры своими руками</button></div>
+<p class="m tcap" id="tcap" aria-live="polite"><strong>«Смотреть сейчас» — всё, что ты смотришь, на одном экране.</strong> Какие статусы Shikimori показывать (Смотрю, Пересматриваю, Отложено, В планах), выбираешь галками в настройках и обновляешь их прямо отсюда, без захода в «Мои списки».</p>
+<div class="row" role="list">
+<figure class="dvc d-tv" style="--w:664" role="listitem"><div class="fr" style="aspect-ratio:664/408"><img class="sc on" data-t="0" style="left:1.807%;top:2.941%;width:96.386%;height:88.235%" src="img/tv-0-home.webp" data-full="img/full/tv-0-home.webp" alt="Anideck, Главная" width="720" height="405" loading="lazy" decoding="async"><img class="sc" data-t="1" style="left:1.807%;top:2.941%;width:96.386%;height:88.235%" src="img/tv-1-catalog.webp" data-full="img/full/tv-1-catalog.webp" alt="Anideck, Каталог" width="720" height="405" loading="lazy" decoding="async"><img class="sc" data-t="2" style="left:1.807%;top:2.941%;width:96.386%;height:88.235%" src="img/tv-2-lists.webp" data-full="img/full/tv-2-lists.webp" alt="Anideck, Мои списки" width="720" height="405" loading="lazy" decoding="async"><img class="sc" data-t="3" style="left:1.807%;top:2.941%;width:96.386%;height:88.235%" src="img/tv-3-card.webp" data-full="img/full/tv-3-card.webp" alt="Anideck, Карточка тайтла" width="720" height="405" loading="lazy" decoding="async"><img class="sc" data-t="4" style="left:1.807%;top:2.941%;width:96.386%;height:88.235%" src="img/tv-4-details.webp" data-full="img/full/tv-4-details.webp" alt="Anideck, Детали" width="720" height="405" loading="lazy" decoding="async"><img class="sc" data-t="5" style="left:1.807%;top:2.941%;width:96.386%;height:88.235%" src="img/tv-5-character.webp" data-full="img/full/tv-5-character.webp" alt="Anideck, Персонаж" width="720" height="405" loading="lazy" decoding="async"><img class="sc" data-t="6" style="left:1.807%;top:2.941%;width:96.386%;height:88.235%" src="img/tv-6-player.webp" data-full="img/full/tv-6-player.webp" alt="Anideck, Озвучка и сабы" width="720" height="405" loading="lazy" decoding="async"><img class="sc" data-t="7" style="left:1.807%;top:2.941%;width:96.386%;height:88.235%" src="img/tv-7-download.webp" data-full="img/full/tv-7-download.webp" alt="Anideck, Скачивание серий" width="720" height="405" loading="lazy" decoding="async"><img class="frm" src="img/tv-frame.webp" alt="" width="664" height="408" loading="lazy" decoding="async"></div><figcaption>Android TV</figcaption></figure>
+<figure class="dvc d-pc" style="--w:640" role="listitem"><div class="fr" style="aspect-ratio:640/360"><img class="sc on" data-t="0" style="left:5.000%;top:3.333%;width:90.000%;height:90.000%" src="img/pc-0-home.webp" data-full="img/full/pc-0-home.webp" alt="Anideck, Главная" width="720" height="405" loading="lazy" decoding="async"><img class="sc" data-t="1" style="left:5.000%;top:3.333%;width:90.000%;height:90.000%" src="img/pc-1-catalog.webp" data-full="img/full/pc-1-catalog.webp" alt="Anideck, Каталог" width="720" height="405" loading="lazy" decoding="async"><img class="sc" data-t="2" style="left:5.000%;top:3.333%;width:90.000%;height:90.000%" src="img/pc-2-lists.webp" data-full="img/full/pc-2-lists.webp" alt="Anideck, Мои списки" width="720" height="405" loading="lazy" decoding="async"><img class="sc" data-t="3" style="left:5.000%;top:3.333%;width:90.000%;height:90.000%" src="img/pc-3-card.webp" data-full="img/full/pc-3-card.webp" alt="Anideck, Карточка тайтла" width="720" height="405" loading="lazy" decoding="async"><img class="sc" data-t="4" style="left:5.000%;top:3.333%;width:90.000%;height:90.000%" src="img/pc-4-details.webp" data-full="img/full/pc-4-details.webp" alt="Anideck, Детали" width="720" height="405" loading="lazy" decoding="async"><img class="sc" data-t="5" style="left:5.000%;top:3.333%;width:90.000%;height:90.000%" src="img/pc-5-character.webp" data-full="img/full/pc-5-character.webp" alt="Anideck, Персонаж" width="720" height="405" loading="lazy" decoding="async"><img class="sc" data-t="6" style="left:5.000%;top:3.333%;width:90.000%;height:90.000%" src="img/pc-6-player.webp" data-full="img/full/pc-6-player.webp" alt="Anideck, Озвучка и сабы" width="720" height="405" loading="lazy" decoding="async"><img class="sc" data-t="7" style="left:5.000%;top:3.333%;width:90.000%;height:90.000%" src="img/pc-7-download.webp" data-full="img/full/pc-7-download.webp" alt="Anideck, Скачивание серий" width="720" height="405" loading="lazy" decoding="async"><img class="sc" data-t="8" style="left:5.000%;top:3.333%;width:90.000%;height:90.000%" src="img/pc-8-subtitles.webp" data-full="img/full/pc-8-subtitles.webp" alt="Anideck, Субтитры своими руками" width="720" height="405" loading="lazy" decoding="async"><img class="frm" src="img/pc-frame.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></div><figcaption>Windows</figcaption></figure>
+<figure class="dvc d-tablet" style="--w:460" role="listitem"><div class="fr" style="aspect-ratio:460/303"><img class="sc on" data-t="0" style="left:3.043%;top:4.620%;width:93.913%;height:90.759%" src="img/tablet-0-home.webp" data-full="img/full/tablet-0-home.webp" alt="Anideck, Главная" width="720" height="459" loading="lazy" decoding="async"><img class="sc" data-t="1" style="left:3.043%;top:4.620%;width:93.913%;height:90.759%" src="img/tablet-1-catalog.webp" data-full="img/full/tablet-1-catalog.webp" alt="Anideck, Каталог" width="720" height="459" loading="lazy" decoding="async"><img class="sc" data-t="2" style="left:3.043%;top:4.620%;width:93.913%;height:90.759%" src="img/tablet-2-lists.webp" data-full="img/full/tablet-2-lists.webp" alt="Anideck, Мои списки" width="720" height="459" loading="lazy" decoding="async"><img class="sc" data-t="3" style="left:3.043%;top:4.620%;width:93.913%;height:90.759%" src="img/tablet-3-card.webp" data-full="img/full/tablet-3-card.webp" alt="Anideck, Карточка тайтла" width="720" height="459" loading="lazy" decoding="async"><img class="sc" data-t="4" style="left:3.043%;top:4.620%;width:93.913%;height:90.759%" src="img/tablet-4-details.webp" data-full="img/full/tablet-4-details.webp" alt="Anideck, Детали" width="720" height="459" loading="lazy" decoding="async"><img class="sc" data-t="5" style="left:3.043%;top:4.620%;width:93.913%;height:90.759%" src="img/tablet-5-character.webp" data-full="img/full/tablet-5-character.webp" alt="Anideck, Персонаж" width="720" height="459" loading="lazy" decoding="async"><img class="sc" data-t="6" style="left:3.043%;top:4.620%;width:93.913%;height:90.759%" src="img/tablet-6-player.webp" data-full="img/full/tablet-6-player.webp" alt="Anideck, Озвучка и сабы" width="720" height="459" loading="lazy" decoding="async"><img class="sc" data-t="7" style="left:3.043%;top:4.620%;width:93.913%;height:90.759%" src="img/tablet-7-download.webp" data-full="img/full/tablet-7-download.webp" alt="Anideck, Скачивание серий" width="720" height="450" loading="lazy" decoding="async"><img class="frm" src="img/tablet-frame.webp" alt="" width="460" height="303" loading="lazy" decoding="async"></div><figcaption>Планшет</figcaption></figure>
+<figure class="dvc d-phone" style="--w:204" role="listitem"><div class="fr"><img class="sc on" data-t="0" style="left:5.882%;top:2.830%;width:88.235%;height:94.340%" src="img/phone-0-home.webp" data-full="img/full/phone-0-home.webp" alt="Anideck, Главная" width="360" height="800" loading="lazy" decoding="async"><img class="sc" data-t="1" style="left:5.882%;top:2.830%;width:88.235%;height:94.340%" src="img/phone-1-catalog.webp" data-full="img/full/phone-1-catalog.webp" alt="Anideck, Каталог" width="360" height="800" loading="lazy" decoding="async"><img class="sc" data-t="2" style="left:5.882%;top:2.830%;width:88.235%;height:94.340%" src="img/phone-2-lists.webp" data-full="img/full/phone-2-lists.webp" alt="Anideck, Мои списки" width="360" height="800" loading="lazy" decoding="async"><img class="sc" data-t="3" style="left:5.882%;top:2.830%;width:88.235%;height:94.340%" src="img/phone-3-card.webp" data-full="img/full/phone-3-card.webp" alt="Anideck, Карточка тайтла" width="360" height="800" loading="lazy" decoding="async"><img class="sc" data-t="4" style="left:5.882%;top:2.830%;width:88.235%;height:94.340%" src="img/phone-4-details.webp" data-full="img/full/phone-4-details.webp" alt="Anideck, Детали" width="360" height="800" loading="lazy" decoding="async"><img class="sc" data-t="5" style="left:5.882%;top:2.830%;width:88.235%;height:94.340%" src="img/phone-5-character.webp" data-full="img/full/phone-5-character.webp" alt="Anideck, Персонаж" width="360" height="800" loading="lazy" decoding="async"><img class="sc scl" data-t="6" style="left:2.830%;top:5.882%;width:94.340%;height:88.235%" src="img/phone-6-player.webp" data-full="img/full/phone-6-player.webp" alt="Anideck, Озвучка и сабы" width="720" height="324" loading="lazy" decoding="async"><img class="sc" data-t="7" style="left:5.882%;top:2.830%;width:88.235%;height:94.340%" src="img/phone-7-download.webp" data-full="img/full/phone-7-download.webp" alt="Anideck, Скачивание серий" width="360" height="800" loading="lazy" decoding="async"><img class="frm frmp" src="img/phone-frame-portrait.webp" alt="" width="204" height="424" loading="lazy" decoding="async"><img class="frm frml" src="img/phone-frame-landscape.webp" alt="" width="424" height="204" loading="lazy" decoding="async"></div><figcaption>Телефон</figcaption></figure>
+</div>
+</section>
+</div>
+
+<section id="features" class="w s">
+<p class="k">Возможности</p>
+<h2>Всё нужное. Сразу и в одном месте.</h2>
+<div class="g u14" id="featGrid">
+<div class="c"><h3>Ваши списки Shikimori везде</h3><p class="m">Смотрю, В планах, Просмотрено, Отложено, Брошено. Прогресс и оценки живут в вашем аккаунте и совпадают на всех устройствах.</p><span class="t2">ТВ</span><span class="t2">Телефон и планшет</span><span class="t2">ПК</span></div>
+<div class="c"><h3>Озвучка и сабы на выбор</h3><p class="m u15">Видно, какие команды перевели серию. Полный набор у Anime365, украинские озвучки и сабы есть и в бесплатных источниках на всех устройствах.</p><span class="cp on">Озвучка RU</span><span class="cp">Озвучка UA</span><span class="cp">Озвучка EN</span><span class="cp">Сабы RU · UA · EN · JP</span><span class="cp">Оригинал</span><div></div><span class="t2 u16">ТВ</span><span class="t2">Телефон и планшет</span><span class="t2">ПК</span></div>
+<div class="c"><h3>Несколько источников</h3><p class="m">Anime365 (нужен свой аккаунт), AniLiberty (с пропуском опенинга и эндинга) и AnimeVost без аккаунта. Для украинских озвучек и сабов ещё AnimeON, Mikai и Unimay. Все источники работают на всех устройствах.</p><span class="t2">ТВ</span><span class="t2">Телефон и планшет</span><span class="t2">ПК</span></div>
+<div class="c"><h3>Украинские озвучки без Anime365</h3><p class="m">Далі буде, 4UA, FanVoxUA, Glass Moon, Рідний Голос и другие команды из бесплатных источников. Субтитры из них тоже украинские.</p><span class="t2">ТВ</span><span class="t2">Телефон и планшет</span><span class="t2">ПК</span></div>
+<div class="c"><h3>Вход в Shikimori без ввода пароля</h3><p class="m u15">На ТВ и ПК достаточно навести камеру телефона на QR. На телефоне и планшете откроется страница Shikimori в браузере, где вы уже вошли: ссылку можно открыть или скопировать. Пароль приложению не передаётся.</p><div class="qr" role="img" aria-label="QR-код"></div><span class="t2">ТВ</span><span class="t2">Телефон и планшет</span><span class="t2">ПК</span></div>
+<div class="c"><h3>Каталог с фильтрами</h3><p class="m">Тип, статус, год, сезон, жанры, студии, оценка и ваш статус в списке. Быстрый поиск.</p><span class="t2">ТВ</span><span class="t2">Телефон и планшет</span><span class="t2">ПК</span></div>
+<div class="c"><h3>Субтитры своими руками</h3><p class="m">Whisper распознаёт речь локально, видеокарта не обязательна. Перевод на 10 языков через DeepL, Google, MyMemory или ИИ со своим ключом. Работает со скачанными сериями.</p><span class="t2">ПК</span></div>
+<div class="c"><h3>Скачивание серий</h3><p class="m">Серию можно сохранить на устройство: выбираешь озвучку или сабы и качество. Скачанное лежит в «Мои списки» на вкладке «Скачано», там видно, сколько места занято, а кэшем можно управлять в настройках. Скачивать можно из всех источников: Anime365 (выбранный перевод), AniLiberty (AniLibria), AnimeVost, а также AnimeON, Mikai и Unimay (украинские переводы).</p><span class="t2">ТВ</span><span class="t2">Телефон и планшет</span><span class="t2">ПК</span></div>
+<div class="c"><h3>Трейлеры</h3><p class="m">YouTube-трейлеры открываются во встроенном плеере.</p><span class="t2">ПК</span></div>
+<div class="c"><h3>Новые серии с уведомлениями</h3><p class="m">Приложение смотрит по Shikimori, когда должна выйти серия, и проверяет выбранный источник раз в несколько часов. Серия появилась: приходит уведомление, и по нажатию ты сразу на нужном тайтле.</p><span class="t2">ТВ</span><span class="t2">Телефон и планшет</span><span class="t2">ПК</span></div>
+<div class="c"><h3>Тема и масштаб</h3><p class="m">Светлая и тёмная тема, масштаб интерфейса под твой экран.</p><span class="t2">ТВ</span><span class="t2">Телефон и планшет</span><span class="t2">ПК</span></div>
+<div class="c"><h3>Удобно на каждом экране</h3><p class="m">Пульт на ТВ, жесты на телефоне и планшете (двойной тап для перемотки, свайпы громкости и яркости), мышь и быстрый поиск на ПК.</p><span class="t2">ТВ</span><span class="t2">Телефон и планшет</span><span class="t2">ПК</span></div>
+</div>
+</section>
+
+<section id="platforms" class="w s u17">
+<p class="k">Скачать</p>
+<h2>Три платформы. Один Anideck.</h2>
+<div class="g u14">
+<div class="c pc"><h3>Android TV</h3><p class="m">Управление пультом и вход по QR.</p><div><span class="t2" id="v-tv">Версия скоро</span><span class="t2" id="s-tv" hidden></span></div><div class="u18"><a class="b" id="dl-tv" href="#platforms" aria-disabled="true">Скоро</a></div><p class="sha" id="shaRow-tv" hidden>SHA-256: <code id="sha-tv"></code><button type="button" class="cpy" data-k="tv">Копировать</button></p></div>
+<div class="c pc"><h3>Телефон и планшет</h3><p class="m">Один APK для телефона и планшета. Свайпы яркости и громкости, двойной тап для перемотки.</p><div><span class="t2" id="v-phone">Версия скоро</span><span class="t2" id="s-phone" hidden></span></div><div class="u18"><a class="b" id="dl-phone" href="#platforms" aria-disabled="true">Скоро</a></div><p class="sha" id="shaRow-phone" hidden>SHA-256: <code id="sha-phone"></code><button type="button" class="cpy" data-k="phone">Копировать</button></p></div>
+<div class="c pc"><h3>Windows</h3><p class="m">Портативная папка: данные лежат рядом с программой.</p><div><span class="t2" id="v-pc">Версия скоро</span><span class="t2" id="s-pc" hidden></span></div><div class="u18"><a class="b" id="dl-pc" href="#platforms" aria-disabled="true">Скоро</a></div><p class="sha" id="shaRow-pc" hidden>SHA-256: <code id="sha-pc"></code><button type="button" class="cpy" data-k="pc">Копировать</button></p></div>
+</div>
+<details class="inst"><summary>Как установить на ТВ</summary><ol class="m">
+<li><strong>Разрешите установку.</strong> Настройки → Безопасность → «Неизвестные источники» для браузера или файлового менеджера.</li>
+<li><strong>Скачайте APK для ТВ.</strong> Через Downloader на ТВ или перекиньте файл со смартфона через Send Files to TV.</li>
+<li><strong>Установите файл.</strong> Откройте APK в файловом менеджере, подтвердите установку и запустите Anideck.</li>
+<li><strong>Войдите по QR.</strong> Наведите камеру телефона на QR-код на экране ТВ, пароль с пульта вводить не нужно.</li>
+</ol></details>
+<details class="inst"><summary>Как установить на телефон и планшет</summary><ol class="m">
+<li><strong>Разрешите установку.</strong> В настройках Android разрешите установку приложений из неизвестных источников для браузера или файлового менеджера (название пункта зависит от оболочки).</li>
+<li><strong>Скачайте APK.</strong> Кнопка «Скачать APK» в карточке «Телефон и планшет». Если рядом показан отпечаток SHA-256, сверьте его с загруженным файлом.</li>
+<li><strong>Установите файл.</strong> Откройте APK, подтвердите установку и запустите Anideck. Нужен Android 6.0 или новее, 64-битный ARM.</li>
+<li><strong>Войдите в Shikimori.</strong> Откроется сайт Shikimori: войдите там и разрешите доступ. Если вы уже вошли в браузере, ссылку входа можно скопировать или открыть в нём.</li>
+</ol></details>
+<details class="inst"><summary>Как установить на Windows</summary><ol class="m">
+<li><strong>Скачайте zip.</strong> Кнопка «Скачать для ПК» выше. Если рядом показан отпечаток SHA-256, сверьте его с загруженным файлом.</li>
+<li><strong>Распакуйте в обычную папку.</strong> Например, <code>D:\Anideck</code>. Не кладите в Program Files и не запускайте из архива: данные приложения хранятся в папке <code>data</code> рядом с программой.</li>
+<li><strong>Запустите Anideck.exe.</strong> Если Windows показала предупреждение SmartScreen, нажмите «Подробнее» → «Выполнить в любом случае»: приложение пока без платной подписи издателя.</li>
+<li><strong>Войдите в Shikimori.</strong> Или откройте список по нику без входа. Дальше приложение само проверяет обновления и ставит их при перезапуске, скачивать zip заново не нужно.</li>
+</ol></details>
+</section>
+
+<section id="faq" class="w s u17">
+<p class="k">Вопросы</p>
+<h2>Коротко о главном</h2>
+<div class="u21" id="faqList">
+<details><summary>Это бесплатно?</summary><p class="m u22">Да, Anideck бесплатный и без рекламы. Anime365 — сторонний сервис со своими условиями, для него нужен свой аккаунт. Бесплатные источники работают без аккаунта.</p></details>
+<details><summary>Какие нужны устройства?</summary><p class="m u22">ТВ: Android TV 5.0 и новее. Телефон и планшет: Android 6.0 и новее, 64-битный ARM (почти все устройства с 2017 года). ПК: Windows 10 или новее, 64-бит. Видеокарта не обязательна: Whisper работает и на процессоре, на NVIDIA быстрее.</p></details>
+<details><summary>Это официальный клиент Shikimori?</summary><p class="m u22">Нет. Anideck — неофициальный клиент: списки, прогресс и оценки берутся из вашего аккаунта на shikimori.one. Видео приходит из сторонних источников, приложение его не хранит и не раздаёт. Проект не связан с Shikimori и этими источниками.</p></details>
+<details><summary>Нужен ли аккаунт Shikimori?</summary><p class="m u22">Да, нужен. Anideck построен вокруг Shikimori: списки, прогресс, оценки и отметки о просмотре живут в вашем аккаунте. Без входа можно только открыть список по нику (режим чтения, с ограничениями), синхронизации в нём нет. Войти можно через сайт Shikimori: на ТВ и ПК по QR с телефона, на телефоне и планшете по ссылке в браузере, где вы уже вошли.</p></details>
+<details><summary>Откуда берётся видео?</summary><p class="m u22">Из Anime365 (нужен ваш аккаунт): у него самое полное покрытие русской озвучки, плюс украинская и английская озвучка, сабы RU, UA, EN, JP и оригинал. Бесплатные AniLiberty и AnimeVost стабильные, но не покрывают весь каталог. Украинские озвучки и сабы есть в бесплатных AnimeON, Mikai и Unimay: покрытие почти полное, но не стопроцентное. Все источники работают на всех устройствах. Не хватает нужной озвучки или тайтла? Напишите в <a data-tg href="#">Telegram-группе</a>: посмотрим, получится ли добавить источник.</p></details>
+<details><summary>Что нужно для субтитров на ПК?</summary><p class="m u22">Whisper работает локально, без ключей. Перевод идёт через бесплатные Google и MyMemory, для DeepL и ИИ-правки нужны свои ключи. Модели Whisper скачиваются отдельно (от 150 МБ).</p></details>
+<details><summary>Что с приватностью?</summary><p class="m u22">Сейчас приложения ничего не отправляют: ни статистику, ни названия тайтлов.</p></details>
+<details><summary>Это безопасно и как обновляться?</summary><p class="m u22">Сверьте SHA-256 рядом с кнопкой скачивания. Новые версии приложение находит само: на Android предложит установить, на Windows поставит при перезапуске. Zip для Windows без платной подписи издателя, поэтому SmartScreen покажет предупреждение.</p></details>
+</div>
+</section>
+
+<footer class="w u23">
+<span class="m">Anideck · 2026</span>
+<a class="m" data-tg data-tg-hide href="#" hidden>Telegram-группа</a>
+</footer>
+
+</div>
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const safeUrl=u=>typeof u==='string'&&(/^\/(?!\/)/.test(u)||/^https:\/\//.test(u))?u:'';
+const SITE_RAW=window.__SITE__;const SITE=(SITE_RAW&&typeof SITE_RAW==='object')?SITE_RAW:{};
+/* Тексты из редактора Worker (hero, features, faq) — только через textContent */
+if(SITE.hero){
+  if(typeof SITE.hero.badge==='string'&&SITE.hero.badge)$('#heroBadge').textContent=SITE.hero.badge;
+  if(typeof SITE.hero.title==='string'&&SITE.hero.title)$('#heroTitle').textContent=SITE.hero.title;
+  if(typeof SITE.hero.subtitle==='string'&&SITE.hero.subtitle)$('#heroLead').textContent=SITE.hero.subtitle;
+}
+if(Array.isArray(SITE.features)&&SITE.features.length){
+  const g=$('#featGrid');
+  const tags=[...g.children].map(c=>[...c.querySelectorAll('.t2')].map(x=>x.textContent));
+  g.replaceChildren();
+  SITE.features.forEach((f,i)=>{const c=el('div','c');c.append(el('h3',null,String(f.title)),el('p','m',String(f.desc)));(tags[i]||[]).forEach(t=>c.append(el('span','t2',t)));g.append(c)});
+}
+if(Array.isArray(SITE.faq)&&SITE.faq.length){
+  const l=$('#faqList');l.replaceChildren();
+  SITE.faq.forEach(f=>{const d=el('details');const p=el('p','m',String(f.a));p.style.marginTop='12px';d.append(el('summary',null,String(f.q)),p);l.append(d)});
+}
+/* Релиз: GET api/public/release -> { version, publishedAt, notes, artifacts:{tv,phone,pc?}, history } */
+const MOCK={version:'0.0.0-preview',publishedAt:'2026-01-01T00:00:00Z',notes:['Локальный предпросмотр'],artifacts:{tv:{url:'/download/x-tv.apk',sizeBytes:18454912,sha256:'0'.repeat(64)},phone:{url:'/download/x-phone.apk',sizeBytes:24117248,sha256:'1'.repeat(64)}},history:[],desktop:{version:'1.3.0',publishedAt:'2026-01-05T00:00:00Z',notes:['Предпросмотр Windows'],installer:{version:'1.0.0',url:'https://example.com/Anideck-1.0.0-win64.zip',sizeBytes:152000000,sha256:'2'.repeat(64)},history:[{version:'1.2.0',publishedAt:'2025-12-20T00:00:00Z',notes:['Прошлое']}]}};
+const mb=n=>(n/1048576).toFixed(1).replace('.',',')+' МБ';
+function render(r){
+  /* Версии платформ независимы: Android (r.version) и Windows (r.desktop.version) выпускаются отдельно. */
+  const D=r.desktop||null, arts={};
+  Object.entries(r.artifacts||{}).forEach(([k,a])=>{const u=safeUrl(a&&a.url);if(u)arts[k]={url:u,sizeBytes:a.sizeBytes,sha256:a.sha256||'',version:a.version||r.version}});
+  const legacy=safeUrl(r.apkUrl);if(legacy&&!arts.tv)arts.tv={url:legacy,sizeBytes:r.sizeBytes,sha256:r.sha256||'',version:r.version};
+  const inst=D&&D.installer, iu=inst&&safeUrl(inst.url);
+  if(iu)arts.pc={url:iu,sizeBytes:inst.sizeBytes,sha256:inst.sha256||'',version:inst.version||D.version};
+  ['tv','phone','pc'].forEach(k=>{
+    const a=arts[k];if(!a)return;
+    const b=$('#dl-'+k);b.href=a.url;b.setAttribute('download','');b.removeAttribute('aria-disabled');b.textContent=k==='pc'?'Скачать для ПК':'Скачать APK';
+    let v='v'+a.version;
+    if(k==='pc'&&D&&D.version&&D.version!==a.version)v+=' → '+D.version;
+    $('#v-'+k).textContent=v;
+    if(a.sizeBytes){const s=$('#s-'+k);s.textContent=mb(a.sizeBytes);s.hidden=false}
+    if(a.sha256){$('#sha-'+k).textContent=a.sha256;$('#shaRow-'+k).hidden=false}
+  });
+}
+async function load(){
+  let r;
+  try{
+    if(location.protocol==='file:'){r=MOCK}
+    else{const x=await fetch('api/public/release',{headers:{accept:'application/json'}});
+      if(x.status===404)return;
+      if(!x.ok)throw new Error(x.status);r=await x.json()}
+  }catch(e){return}
+  render(r);
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.cpy[data-k]');if(!b)return;
+  const t=$('#sha-'+b.dataset.k).textContent;try{navigator.clipboard.writeText(t);b.textContent='Скопировано'}catch(_){b.textContent='Выделите вручную'}setTimeout(()=>{b.textContent='Копировать'},1800)});
+load();
+/* Telegram: вставь ссылку, например 'https://t.me/anideck'. Пока пусто, все ссылки на Telegram скрыты. */
+const TG='';
+document.querySelectorAll('[data-tg]').forEach(a=>{if(safeUrl(TG)){a.href=TG;a.target='_blank';a.rel='noopener';a.hidden=false}else{a.removeAttribute('href');if(a.hasAttribute('data-tg-hide'))a.hidden=true}});
+})();
+</script>
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Увеличенный скрин"><button type="button" class="lbx" aria-label="Закрыть">×</button><button type="button" class="lbp" aria-label="Предыдущий">‹</button><img alt=""><button type="button" class="lbn" aria-label="Следующий">›</button><p class="lbc"></p></div>
+<script>
+(()=>{const caps=["<strong>«Смотреть сейчас» — всё, что ты смотришь, на одном экране.</strong> Какие статусы Shikimori показывать (Смотрю, Пересматриваю, Отложено, В планах), выбираешь галками в настройках и обновляешь их прямо отсюда, без захода в «Мои списки».", "<strong>Всё, что отдаёт Shikimori:</strong> 13 разделов фильтров (жанры, студии, сезон, возрастной рейтинг, первоисточник и другие) и 9 сортировок, включая рейтинг MAL и случайный тайтл.", "<strong>Списки как на сайте Shikimori, только быстрее.</strong> Сортировка и фильтры работают по кэшу, а сортировок целых 14: по прогрессу, своей оценке, дате изменения, статусу и другим.", "<strong>Умная кнопка:</strong> показывает серию, на которой остановился; если серии ещё нет, пишет, когда она выйдет; у просмотренного предлагает пересмотреть с первой. Оценка, статус, описание и <strong>озвучки именно этой серии</strong>, а не всего тайтла.", "<strong>Вся информация из Shikimori:</strong> студия и создатели, персонажи, порядок просмотра, кадры, связанное и похожее.", "<strong>Информация о персонаже отдельным окном:</strong> имена, описание, кто озвучивает. Спойлеры закрыты плашками, пока сам не раскроешь.", "<strong>Озвучка и сабы на выбор прямо в плеере,</strong> плюс качество, скорость и очередь серий: просмотренные отмечены, есть автопереход, повтор и фильтр «только непросмотренные». Досмотрел — отметка уходит в Shikimori, а <strong>позиция запоминается на устройстве.</strong>", "<strong>Серию можно скачать на устройство:</strong> выбираешь озвучку или сабы и качество. Скачанное собрано в «Мои списки» на вкладке «Скачано», там видно, сколько места занято. Скачивать можно из Anime365, AniLiberty, AnimeVost, AnimeON, Mikai и Unimay.", "<strong>Субтитры своими руками:</strong> Whisper распознаёт речь локально, дальше четыре шага: оригинал, глоссарий, перевод, правка. Перевод через DeepL, Google, MyMemory или ИИ со своим ключом."],names=["Главная", "Каталог", "Мои списки", "Карточка тайтла", "Детали", "Персонаж", "Озвучка и сабы", "Скачивание серий", "Субтитры своими руками"];
+const row=document.querySelector('.row'),tc=document.getElementById('tcap'),btns=[...document.querySelectorAll('.tabs button')];
+function setTab(t){btns.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.t==t)));tc.innerHTML=caps[t];row.classList.toggle('pconly',t>=8);
+row.querySelectorAll('.fr').forEach(fr=>{const n=fr.querySelector('.sc[data-t="'+t+'"]');fr.parentElement.classList.toggle('nos',!n);if(!n)return;fr.querySelectorAll('.sc.on').forEach(x=>x.classList.remove('on'));n.classList.add('on');fr.parentElement.classList.toggle('land',n.classList.contains('scl'))})}
+btns.forEach(b=>b.addEventListener('click',()=>setTab(+b.dataset.t)));
+const lb=document.getElementById('lb'),li=lb.querySelector('img'),lc=lb.querySelector('.lbc');let L=[],p=0,dev='';
+function warmFull(i){const e=L[(i+L.length)%L.length];if(e&&e.full!==e.src){const k=new Image();k.src=e.full}}
+function show(){const e=L[p];li.alt=e.alt;lc.textContent=dev+' · '+names[e.t];li.src=e.src;if(e.full!==e.src){const k=new Image();k.onload=()=>{if(L[p]===e)li.src=e.full};k.src=e.full}warmFull(p+1);warmFull(p-1)}
+function close(){lb.hidden=true;document.body.style.overflow=''}
+function step(d){p=(p+d+L.length)%L.length;show()}
+function open(fr){const im=[...fr.querySelectorAll('img.sc')],on=fr.querySelector('.sc.on');L=im.map(i=>({src:i.src,full:i.dataset.full?new URL(i.dataset.full,location.href).href:i.src,alt:i.alt,t:+i.dataset.t}));p=Math.max(0,im.indexOf(on));dev=fr.parentElement.querySelector('figcaption').textContent;show();lb.hidden=false;document.body.style.overflow='hidden'}
+row.querySelectorAll('.fr').forEach(fr=>{if(!fr.querySelector('img.sc'))return;fr.classList.add('zm');fr.tabIndex=0;fr.setAttribute('role','button');fr.setAttribute('aria-label','Увеличить скрин');
+fr.addEventListener('click',()=>open(fr));fr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(fr)}})});
+lb.querySelector('.lbx').addEventListener('click',close);lb.querySelector('.lbp').addEventListener('click',e=>{e.stopPropagation();step(-1)});lb.querySelector('.lbn').addEventListener('click',e=>{e.stopPropagation();step(1)});
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1)});
+})();
+</script>
+<script>
+(function(){var g=document.getElementById('screens');if(!g||!('IntersectionObserver'in window))return;var done=0;
+function warm(){if(done)return;done=1;g.querySelectorAll('img.sc,img.frm').forEach(function(i){var x=new Image();x.decoding='async';x.src=i.getAttribute('src')})}
+new IntersectionObserver(function(e,o){if(e[0].isIntersecting){warm();o.disconnect()}},{rootMargin:'600px 0px'}).observe(g)})();
+</script>
+</body>
+</html>
