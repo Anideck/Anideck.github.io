@@ -132,11 +132,50 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #12
 .u21{margin-top:24px;max-width:820px}
 .u22{margin-top:12px}
 .u23{padding-top:32px;padding-bottom:48px;border-top:1px solid #dfe6e0;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+
+.gp{display:inline-flex;align-items:center;gap:8px}
+.dsw{display:none}
+.u5{display:inline-block;padding:10px 0}
+.u1{row-gap:4px}
+@media (max-width:380px){nav{gap:10px!important;font-size:12px!important}}
+@media (min-width:601px) and (max-width:1000px) and (min-height:501px){
+.row{display:grid;grid-template-columns:1fr 1fr;gap:28px 24px;align-items:end;width:100%}
+.row .dvc{width:100%;justify-self:center}
+.row .d-phone{width:150px}.row .d-phone.land{width:100%}
+.row.pconly,.row.tvonly{grid-template-columns:1fr}
+.row.pconly .d-pc,.row.tvonly .d-tv{width:min(100%,680px)}
+}
+@media (max-width:600px),(max-width:1000px) and (max-height:500px){
+#screens{display:flex;flex-direction:column}
+.tbar{display:flex;align-items:center;gap:8px;overflow-x:auto;min-width:0;margin:20px -28px 0;padding:4px 28px;scrollbar-width:none;scroll-padding:0 28px}
+.tbar::-webkit-scrollbar{display:none}
+.tbar .tabs{flex:none;flex-wrap:nowrap;justify-content:flex-start;margin:0}
+.tbar button{white-space:nowrap}
+.tbar .gt{display:none}
+.tabs2 .gl+button{margin-right:0}
+.dsw{display:flex;gap:4px;margin:12px 0 0;padding:4px;border-radius:999px;background:#f2f5f2}
+.dsw button{flex:1 1 0;min-width:0;min-height:40px;border:0;border-radius:999px;background:none;font:inherit;font-size:14px;font-weight:500;color:#3f4b43;padding:0 4px;cursor:pointer}
+.dsw button[aria-pressed=true]{background:#fff;color:#121612;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.dsw button:disabled{opacity:.35}
+.row{width:100%;flex-wrap:nowrap;touch-action:pan-y pinch-zoom}
+.row .dvc{display:none}
+.row .dvc.cur{display:block;flex:none;width:100%}
+.row .dvc.cur.d-phone{width:180px}.row .dvc.cur.d-phone.land{width:100%}
+.dvc figcaption{display:none}
+.tcap{order:1;min-height:0;margin:16px auto 0;font-size:15px}
+#lb img{max-height:calc(100vh - 180px);max-height:calc(100dvh - 180px)}
+#lb .lbp,#lb .lbn{top:auto;bottom:calc(16px + env(safe-area-inset-bottom))}
+#lb .lbp{left:calc(50% - 64px)}#lb .lbn{right:calc(50% - 64px)}
+}
+@media (max-width:1000px) and (max-height:500px){
+.row .dvc.cur{width:min(100%,360px)}.row .dvc.cur.d-phone{width:120px}.row .dvc.cur.d-phone.land{width:min(100%,440px)}
+.dsw{align-self:center;width:min(100%,440px)}
+}
 </style>
 <link rel="canonical" href="https://anideck.github.io/">
 <meta property="og:url" content="https://anideck.github.io/">
 <meta property="og:image" content="https://anideck.github.io/assets/og-34522cb1.png">
-<meta name="x-build" content="a2903046a07f">
+<meta name="x-build" content="02fc767f9506">
 </head>
 <body>
 <a class="skip" href="#features">К содержимому</a>
@@ -155,16 +194,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #12
 
 <section class="w u6">
 <p class="k" id="heroBadge">Данные из Shikimori. Плеер и источники — на выбор.</p>
-<h1 class="u7" id="heroTitle">Anideck — твоё приложение для просмотра аниме</h1>
+<h1 class="u7" id="heroTitle">Anideck — твоё приложение для просмотра аниме</h1>
 <p class="m u8" id="heroLead">Весь каталог, персонажи и синхронизация твоих списков работают через Shikimori, а видео подтягивается из внешних источников с кучей озвучек и сабов. Смотри на ТВ, ПК, телефоне и планшете, скачивай серии и не думай об учёте.</p>
 <div class="u9"><a class="b" href="#platforms">Выбрать устройство</a><a class="b o" href="#features">Все возможности</a></div>
 </section>
 <section id="screens" class="w u10">
 <p class="k">Anideck на четырёх экранах</p>
 <h2>Так выглядит Anideck</h2>
-<div class="tabs" role="group" aria-label="Экраны приложения"><button type="button" data-t="0" aria-pressed="true">Главная</button><button type="button" data-t="1" aria-pressed="false">Каталог</button><button type="button" data-t="2" aria-pressed="false">Мои списки</button><button type="button" data-t="3" aria-pressed="false">Карточка тайтла</button><button type="button" data-t="4" aria-pressed="false">Детали</button><button type="button" data-t="5" aria-pressed="false">Персонаж</button><button type="button" data-t="6" aria-pressed="false">Озвучка и сабы</button><button type="button" data-t="7" aria-pressed="false">Скачивание серий</button></div>
-<div class="tabs tabs2" role="group" aria-label="Уникальные фичи платформ"><span class="gl gt">Только на этой платформе</span><span class="gl">ТВ</span><button type="button" data-t="9" aria-pressed="false">Каналы: мгновенный доступ</button><span class="gl">ПК</span><button type="button" data-t="8" aria-pressed="false">Генерация субтитров</button></div>
+<div class="tbar"><div class="tabs" role="group" aria-label="Экраны приложения"><button type="button" data-t="0" aria-pressed="true">Главная</button><button type="button" data-t="1" aria-pressed="false">Каталог</button><button type="button" data-t="2" aria-pressed="false">Мои списки</button><button type="button" data-t="3" aria-pressed="false">Карточка тайтла</button><button type="button" data-t="4" aria-pressed="false">Детали</button><button type="button" data-t="5" aria-pressed="false">Персонаж</button><button type="button" data-t="6" aria-pressed="false">Озвучка и сабы</button><button type="button" data-t="7" aria-pressed="false">Скачивание серий</button></div>
+<div class="tabs tabs2" role="group" aria-label="Уникальные фичи платформ"><span class="gl gt">Только на этой платформе</span><span class="gp"><span class="gl">ТВ</span><button type="button" data-t="9" aria-pressed="false">Каналы: мгновенный доступ</button></span><span class="gp"><span class="gl">ПК</span><button type="button" data-t="8" aria-pressed="false">Генерация субтитров</button></span></div></div>
 <p class="m tcap" id="tcap" aria-live="polite"><strong>«Смотреть сейчас» — всё, что ты смотришь, на одном экране.</strong> Какие статусы Shikimori показывать (Смотрю, Пересматриваю, Отложено, В планах), выбираешь галками в настройках и обновляешь их прямо отсюда, без захода в «Мои списки».</p>
+<div class="dsw" role="group" aria-label="Устройство"><button type="button" data-d="tv" aria-pressed="false">ТВ</button><button type="button" data-d="pc" aria-pressed="false">ПК</button><button type="button" data-d="tablet" aria-pressed="false">Планшет</button><button type="button" data-d="phone" aria-pressed="false">Телефон</button></div>
 <div class="row" role="list">
 <figure class="dvc d-tv" style="--w:664" role="listitem"><div class="fr" style="aspect-ratio:664/408"><img class="sc on" data-t="0" style="left:1.807%;top:2.941%;width:96.386%;height:88.235%" src="img/tv-0-home.webp" data-full="img/full/tv-0-home.webp" alt="Anideck, Главная" width="720" height="405" loading="lazy" decoding="async"><img class="sc" data-t="9" style="left:1.807%;top:2.941%;width:96.386%;height:88.235%" src="img/tv-8-channels.webp" data-full="img/full/tv-8-channels.webp" alt="Anideck, канал «Продолжить просмотр» на главном экране Android TV" width="1920" height="1080" loading="lazy" decoding="async"><img class="sc" data-t="1" style="left:1.807%;top:2.941%;width:96.386%;height:88.235%" src="img/tv-1-catalog.webp" data-full="img/full/tv-1-catalog.webp" alt="Anideck, Каталог" width="720" height="405" loading="lazy" decoding="async"><img class="sc" data-t="2" style="left:1.807%;top:2.941%;width:96.386%;height:88.235%" src="img/tv-2-lists.webp" data-full="img/full/tv-2-lists.webp" alt="Anideck, Мои списки" width="720" height="405" loading="lazy" decoding="async"><img class="sc" data-t="3" style="left:1.807%;top:2.941%;width:96.386%;height:88.235%" src="img/tv-3-card.webp" data-full="img/full/tv-3-card.webp" alt="Anideck, Карточка тайтла" width="720" height="405" loading="lazy" decoding="async"><img class="sc" data-t="4" style="left:1.807%;top:2.941%;width:96.386%;height:88.235%" src="img/tv-4-details.webp" data-full="img/full/tv-4-details.webp" alt="Anideck, Детали" width="720" height="405" loading="lazy" decoding="async"><img class="sc" data-t="5" style="left:1.807%;top:2.941%;width:96.386%;height:88.235%" src="img/tv-5-character.webp" data-full="img/full/tv-5-character.webp" alt="Anideck, Персонаж" width="720" height="405" loading="lazy" decoding="async"><img class="sc" data-t="6" style="left:1.807%;top:2.941%;width:96.386%;height:88.235%" src="img/tv-6-player.webp" data-full="img/full/tv-6-player.webp" alt="Anideck, Озвучка и сабы" width="720" height="405" loading="lazy" decoding="async"><img class="sc" data-t="7" style="left:1.807%;top:2.941%;width:96.386%;height:88.235%" src="img/tv-7-download.webp" data-full="img/full/tv-7-download.webp" alt="Anideck, Скачивание серий" width="720" height="405" loading="lazy" decoding="async"><img class="frm" src="img/tv-frame.webp" alt="" width="664" height="408" loading="lazy" decoding="async"></div><figcaption>Android TV</figcaption></figure>
 <figure class="dvc d-pc" style="--w:640" role="listitem"><div class="fr" style="aspect-ratio:640/360"><img class="sc on" data-t="0" style="left:5.000%;top:3.333%;width:90.000%;height:90.000%" src="img/pc-0-home.webp" data-full="img/full/pc-0-home.webp" alt="Anideck, Главная" width="720" height="405" loading="lazy" decoding="async"><img class="sc" data-t="1" style="left:5.000%;top:3.333%;width:90.000%;height:90.000%" src="img/pc-1-catalog.webp" data-full="img/full/pc-1-catalog.webp" alt="Anideck, Каталог" width="720" height="405" loading="lazy" decoding="async"><img class="sc" data-t="2" style="left:5.000%;top:3.333%;width:90.000%;height:90.000%" src="img/pc-2-lists.webp" data-full="img/full/pc-2-lists.webp" alt="Anideck, Мои списки" width="720" height="405" loading="lazy" decoding="async"><img class="sc" data-t="3" style="left:5.000%;top:3.333%;width:90.000%;height:90.000%" src="img/pc-3-card.webp" data-full="img/full/pc-3-card.webp" alt="Anideck, Карточка тайтла" width="720" height="405" loading="lazy" decoding="async"><img class="sc" data-t="4" style="left:5.000%;top:3.333%;width:90.000%;height:90.000%" src="img/pc-4-details.webp" data-full="img/full/pc-4-details.webp" alt="Anideck, Детали" width="720" height="405" loading="lazy" decoding="async"><img class="sc" data-t="5" style="left:5.000%;top:3.333%;width:90.000%;height:90.000%" src="img/pc-5-character.webp" data-full="img/full/pc-5-character.webp" alt="Anideck, Персонаж" width="720" height="405" loading="lazy" decoding="async"><img class="sc" data-t="6" style="left:5.000%;top:3.333%;width:90.000%;height:90.000%" src="img/pc-6-player.webp" data-full="img/full/pc-6-player.webp" alt="Anideck, Озвучка и сабы" width="720" height="405" loading="lazy" decoding="async"><img class="sc" data-t="7" style="left:5.000%;top:3.333%;width:90.000%;height:90.000%" src="img/pc-7-download.webp" data-full="img/full/pc-7-download.webp" alt="Anideck, Скачивание серий" width="720" height="405" loading="lazy" decoding="async"><img class="sc" data-t="8" style="left:5.000%;top:3.333%;width:90.000%;height:90.000%" src="img/pc-8-subtitles.webp" data-full="img/full/pc-8-subtitles.webp" alt="Anideck, Субтитры своими руками" width="1920" height="1080" loading="lazy" decoding="async"><img class="frm" src="img/pc-frame.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></div><figcaption>Windows</figcaption></figure>
@@ -308,14 +348,25 @@ document.querySelectorAll('[data-tg]').forEach(a=>{if(safeUrl(TG)){a.href=TG;a.t
 (()=>{const caps=["<strong>«Смотреть сейчас» — всё, что ты смотришь, на одном экране.</strong> Какие статусы Shikimori показывать (Смотрю, Пересматриваю, Отложено, В планах), выбираешь галками в настройках и обновляешь их прямо отсюда, без захода в «Мои списки».", "<strong>Всё, что отдаёт Shikimori:</strong> 13 разделов фильтров (жанры, студии, сезон, возрастной рейтинг, первоисточник и другие) и 9 сортировок, включая рейтинг MAL и случайный тайтл.", "<strong>Списки как на сайте Shikimori, только быстрее.</strong> Сортировка и фильтры работают по кэшу, а сортировок целых 14: по прогрессу, своей оценке, дате изменения, статусу и другим.", "<strong>Умная кнопка:</strong> показывает серию, на которой остановился; если серии ещё нет, пишет, когда она выйдет; у просмотренного предлагает пересмотреть с первой. Оценка, статус, описание и <strong>озвучки именно этой серии</strong>, а не всего тайтла.", "<strong>Вся информация из Shikimori:</strong> студия и создатели, персонажи, порядок просмотра, кадры, связанное и похожее.", "<strong>Информация о персонаже отдельным окном:</strong> имена, описание, кто озвучивает. Спойлеры закрыты плашками, пока сам не раскроешь.", "<strong>Озвучка и сабы на выбор прямо в плеере,</strong> плюс качество, скорость и очередь серий: просмотренные отмечены, есть автопереход, повтор и фильтр «только непросмотренные». Досмотрел — отметка уходит в Shikimori, а <strong>позиция запоминается на устройстве.</strong>", "<strong>Серию можно скачать на устройство:</strong> выбираешь озвучку или сабы и качество. Скачанное собрано в «Мои списки» на вкладке «Скачано», там видно, сколько места занято. Скачивать можно из Anime365, AniLiberty, AnimeVost, AnimeON, Mikai и Unimay.", "<strong>Субтитры своими руками:</strong> Whisper распознаёт речь локально, дальше четыре шага: оригинал, глоссарий, перевод, правка. Перевод через DeepL, Google, MyMemory или ИИ со своим ключом.", "<strong>Супербыстрый доступ с главного экрана ТВ.</strong> «Продолжить просмотр» виден прямо на главной Android TV: нажал на постер и сразу в карточке тайтла."],names=["Главная", "Каталог", "Мои списки", "Карточка тайтла", "Детали", "Персонаж", "Озвучка и сабы", "Скачивание серий", "Субтитры своими руками", "Каналы на ТВ"];
 const row=document.querySelector('.row'),tc=document.getElementById('tcap'),btns=[...document.querySelectorAll('.tabs button')];
 function setTab(t){btns.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.t==t)));tc.innerHTML=caps[t];row.classList.toggle('pconly',t==8);row.classList.toggle('tvonly',t==9);
-row.querySelectorAll('.fr').forEach(fr=>{const n=fr.querySelector('.sc[data-t="'+t+'"]');fr.parentElement.classList.toggle('nos',!n);if(!n)return;fr.querySelectorAll('.sc.on').forEach(x=>x.classList.remove('on'));n.classList.add('on');fr.parentElement.classList.toggle('land',n.classList.contains('scl'))})}
-btns.forEach(b=>b.addEventListener('click',()=>setTab(+b.dataset.t)));
+row.querySelectorAll('.fr').forEach(fr=>{const n=fr.querySelector('.sc[data-t="'+t+'"]');fr.parentElement.classList.toggle('nos',!n);if(!n)return;fr.querySelectorAll('.sc.on').forEach(x=>x.classList.remove('on'));n.classList.add('on');fr.parentElement.classList.toggle('land',n.classList.contains('scl'))});sync()}
+const DEV=['tv','pc','tablet','phone'],figs=DEV.map(d=>row.querySelector('.d-'+d)),sw=[...document.querySelectorAll('.dsw button')];let want='phone';
+const avail=()=>DEV.filter((d,i)=>!figs[i].classList.contains('nos'));
+function sync(){const a=avail(),cur=a.includes(want)?want:a[0];DEV.forEach((d,i)=>figs[i].classList.toggle('cur',d===cur));sw.forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.d===cur));b.disabled=!a.includes(b.dataset.d)})}
+sw.forEach(b=>b.addEventListener('click',()=>{want=b.dataset.d;sync()}));
+function swipe(el,fn){let x=null,y=0;el.addEventListener('touchstart',e=>{x=e.touches.length===1?e.touches[0].clientX:null;if(x!==null)y=e.touches[0].clientY},{passive:true});
+el.addEventListener('touchend',e=>{if(x===null)return;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;x=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5&&!(window.visualViewport&&visualViewport.scale>1.05))fn(dx<0?1:-1)},{passive:true})}
+swipe(row,d=>{if(!matchMedia('(max-width:600px),(max-width:1000px) and (max-height:500px)').matches)return;const a=avail(),cur=row.querySelector('.dvc.cur'),i=a.indexOf(DEV[figs.indexOf(cur)]);want=a[(i+d+a.length)%a.length];sync()});
+sync();
+btns.forEach(b=>b.addEventListener('click',()=>{setTab(+b.dataset.t);b.scrollIntoView({block:'nearest',inline:'nearest'})}));
 const lb=document.getElementById('lb'),li=lb.querySelector('img'),lc=lb.querySelector('.lbc');let L=[],p=0,dev='';
 function warmFull(i){const e=L[(i+L.length)%L.length];if(e&&e.full!==e.src){const k=new Image();k.src=e.full}}
 function show(){const e=L[p];li.alt=e.alt;lc.textContent=dev+' · '+names[e.t];li.src=e.src;if(e.full!==e.src){const k=new Image();k.onload=()=>{if(L[p]===e)li.src=e.full};k.src=e.full}warmFull(p+1);warmFull(p-1)}
-function close(){lb.hidden=true;document.body.style.overflow=''}
+function hide(){lb.hidden=true;document.body.style.overflow=''}
+function close(){if(history.state&&history.state.lb)history.back();else hide()}
+addEventListener('popstate',()=>{if(!lb.hidden)hide()});
+swipe(lb,d=>step(d));
 function step(d){p=(p+d+L.length)%L.length;show()}
-function open(fr){const im=[...fr.querySelectorAll('img.sc')],on=fr.querySelector('.sc.on');L=im.map(i=>({src:i.src,full:i.dataset.full?new URL(i.dataset.full,location.href).href:i.src,alt:i.alt,t:+i.dataset.t}));p=Math.max(0,im.indexOf(on));dev=fr.parentElement.querySelector('figcaption').textContent;show();lb.hidden=false;document.body.style.overflow='hidden'}
+function open(fr){const im=[...fr.querySelectorAll('img.sc')],on=fr.querySelector('.sc.on');L=im.map(i=>({src:i.src,full:i.dataset.full?new URL(i.dataset.full,location.href).href:i.src,alt:i.alt,t:+i.dataset.t}));p=Math.max(0,im.indexOf(on));dev=fr.parentElement.querySelector('figcaption').textContent;show();try{history.pushState({lb:1},'')}catch(_){}lb.hidden=false;document.body.style.overflow='hidden'}
 row.querySelectorAll('.fr').forEach(fr=>{if(!fr.querySelector('img.sc'))return;fr.classList.add('zm');fr.tabIndex=0;fr.setAttribute('role','button');fr.setAttribute('aria-label','Увеличить скрин');
 fr.addEventListener('click',()=>open(fr));fr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(fr)}})});
 lb.querySelector('.lbx').addEventListener('click',close);lb.querySelector('.lbp').addEventListener('click',e=>{e.stopPropagation();step(-1)});lb.querySelector('.lbn').addEventListener('click',e=>{e.stopPropagation();step(1)});
