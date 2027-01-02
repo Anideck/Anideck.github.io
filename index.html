@@ -177,11 +177,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #12
 .vp video{display:block;width:100%;height:100%;object-fit:contain;background:#0b2416}
 .vp button{border:0;background:none;color:#fff;cursor:pointer;font:inherit;padding:0}
 .vp button:focus-visible,.vp input:focus-visible,.vp:focus-visible{outline:2px solid #6fcf7c;outline-offset:2px}
-.vp .vp-big{position:absolute;left:50%;top:78%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:#3c9e4a;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.vp .vp-big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:#3c9e4a;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .vp .vp-big:hover{background:#46b356}
 .vp-big svg{width:32px;height:32px;margin-left:4px;fill:currentColor}
 .vp.started .vp-big{display:none}
-.vp-bar{position:absolute;left:0;right:0;bottom:0;display:none;align-items:center;gap:6px;padding:28px 10px 6px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;font-size:13px;font-variant-numeric:tabular-nums;transition:opacity .2s}
+.vp-bar{position:absolute;left:0;right:0;bottom:0;display:none;align-items:center;gap:6px;padding:28px 10px 6px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;font-size:13px;font-variant-numeric:tabular-nums;transition:opacity .12s}
 .vp.started .vp-bar{display:flex}
 .vp.idle .vp-bar{opacity:0;pointer-events:none}.vp.idle{cursor:none}
 .vp-bar button{flex:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center}
@@ -201,7 +201,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #12
 <link rel="canonical" href="https://anideck.github.io/">
 <meta property="og:url" content="https://anideck.github.io/">
 <meta property="og:image" content="https://anideck.github.io/assets/og-34522cb1.png">
-<meta name="x-build" content="30ae933f9bfc">
+<meta name="x-build" content="cfcc1a512bcd">
 </head>
 <body>
 <a class="skip" href="#features">К содержимому</a>
@@ -227,7 +227,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #12
 <section id="video" class="w vsec">
 <h2>Anideck за 50 секунд</h2>
 <div class="vp" id="vp" tabindex="0" role="group" aria-label="Видеоплеер: обзор Anideck">
-<video src="img/video/anideck-promo.mp4" poster="img/video/anideck-promo.webp" preload="none" playsinline controls></video>
+<video src="img/video/anideck-promo.mp4" poster="img/video/anideck-promo-2.webp" preload="none" playsinline controls></video>
 <button type="button" class="vp-big" aria-label="Смотреть видео" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
 <div class="vp-wait" aria-hidden="true"></div>
 <div class="vp-bar" hidden>
@@ -430,9 +430,17 @@ const icon=(b,d)=>b.querySelector('path').setAttribute('d',d);
 const PLAY='M8 5v14l11-7z',PAUSE='M6 5h4v14H6zm8 0h4v14h-4z',SND=mute.querySelector('path').getAttribute('d'),OFF='M3 9v6h4l5 5V4L7 9zm11 .4 1.4-1.4L18 10.600 20.600 8 22 9.4 19.400 12l2.600 2.600-1.4 1.4L18 13.400 15.400 16 14 14.600l2.600-2.600z';
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const dur=()=>v.duration||50.5;
-let timer,seeking=false;
+let timer,seeking=false,touch=false;
 v.controls=false;big.hidden=false;bar.hidden=false;
-function wake(){box.classList.remove('idle');clearTimeout(timer);if(!v.paused)timer=setTimeout(()=>{if(!bar.contains(document.activeElement)||!document.activeElement.matches(':focus-visible'))box.classList.add('idle')},2500)}
+/* панель прячется почти сразу; остаётся, пока мышь на ней или по ней ходят клавишей Tab */
+let overBar=false,byKey=false;
+const hide=()=>{if(!v.paused&&!overBar&&!byKey)box.classList.add('idle')};
+function wake(e){box.classList.remove('idle');clearTimeout(timer);timer=setTimeout(hide,e&&e.pointerType==='touch'||touch?2000:800)}
+bar.addEventListener('pointerenter',e=>{overBar=e.pointerType==='mouse'});
+bar.addEventListener('pointerleave',()=>{overBar=false});
+box.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){overBar=false;clearTimeout(timer);hide()}});
+box.addEventListener('pointerdown',()=>{byKey=false});
+box.addEventListener('keyup',e=>{if(e.code==='Tab')byKey=true});
 function toggle(){if(v.paused||v.ended){const p=v.play();if(p)p.catch(()=>{})}else v.pause()}
 function paint(){if(!seeking)seek.value=v.currentTime/dur()*1000;time.textContent=fmt(v.currentTime)+' / '+fmt(dur())}
 function state(){icon(play,v.paused?PLAY:PAUSE);play.setAttribute('aria-label',v.paused?'Смотреть':'Пауза');wake()}
@@ -445,7 +453,7 @@ function fullscreen(){
 big.addEventListener('click',()=>{toggle();box.focus({preventScroll:true})});
 play.addEventListener('click',toggle);
 /* на тач-экране первый тап только показывает панель */
-let hidden=false,touch=false;
+let hidden=false;
 v.addEventListener('pointerdown',e=>{hidden=box.classList.contains('idle');touch=e.pointerType==='touch'});
 v.addEventListener('click',()=>{if(touch&&hidden){wake();return}toggle();wake()});
 v.addEventListener('dblclick',()=>{if(!touch)fullscreen()});
