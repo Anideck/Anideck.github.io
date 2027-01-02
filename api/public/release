@@ -1,24 +1,38 @@
 {
-  "version": "2.6.3",
-  "publishedAt": "2026-12-24T00:00:00Z",
+  "version": "2.7.1",
+  "publishedAt": "2027-01-02T00:00:00Z",
   "notes": [
-    "Первый релиз тв"
+    "Много изменений и исправлений по сравнению с 2.6.3"
   ],
   "artifacts": {
     "tv": {
-      "url": "https://github.com/Anideck/Anideck.github.io/releases/download/tv-v2.6.3/app-tv-release.apk",
-      "sha256": "353d17a171fcd023840010aa1332e91dd7b76db9500fae376c160aed4b31c8f5",
-      "version": "2.6.3",
-      "sizeBytes": 18523171
+      "url": "https://github.com/Anideck/Anideck.github.io/releases/download/tv-v2.7.1/app-tv-release.apk",
+      "sha256": "bb18958f6f1671eabdae4bcffa54c9c5309ed21908af44dd7effd3de9669b04e",
+      "version": "2.7.1",
+      "sizeBytes": 18643172
     },
     "phone": {
-      "url": "https://github.com/Anideck/Anideck.github.io/releases/download/phone-v2.6.3/app-phone-release.apk",
-      "sha256": "b9e37f2783e36614bf034765a6b07318da422cb2e45deb09b52a9adfb1dc95fd",
-      "version": "2.6.3",
-      "sizeBytes": 19114541
+      "url": "https://github.com/Anideck/Anideck.github.io/releases/download/phone-v2.7.1/app-phone-release.apk",
+      "sha256": "d24961b2056be85d2bc9f5314ce14eb797a3e2653a432a1f15c104041a0f040a",
+      "version": "2.7.1",
+      "sizeBytes": 19214985
     }
   },
   "history": [
+    {
+      "version": "2.7.1",
+      "publishedAt": "2027-01-02T00:00:00Z",
+      "notes": [
+        "Много изменений и исправлений по сравнению с 2.6.3"
+      ]
+    },
+    {
+      "version": "2.6.3",
+      "publishedAt": "2026-12-24T00:00:00Z",
+      "notes": [
+        "Первый релиз тв"
+      ]
+    },
     {
       "version": "2.6.3",
       "publishedAt": "2026-12-24T00:00:00Z",

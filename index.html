@@ -171,11 +171,37 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #12
 .row .dvc.cur{width:min(100%,360px)}.row .dvc.cur.d-phone{width:120px}.row .dvc.cur.d-phone.land{width:min(100%,440px)}
 .dsw{align-self:center;width:min(100%,440px)}
 }
+/* Видео-плеер */
+.vsec{padding-top:56px;text-align:center;scroll-margin-top:8px}
+.vp{position:relative;max-width:1044px;margin:28px auto 0;aspect-ratio:16/9;background:#0b2416;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px -24px rgba(12,48,26,.55);text-align:left}
+.vp video{display:block;width:100%;height:100%;object-fit:contain;background:#0b2416}
+.vp button{border:0;background:none;color:#fff;cursor:pointer;font:inherit;padding:0}
+.vp button:focus-visible,.vp input:focus-visible,.vp:focus-visible{outline:2px solid #6fcf7c;outline-offset:2px}
+.vp .vp-big{position:absolute;left:50%;top:78%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:#3c9e4a;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.vp .vp-big:hover{background:#46b356}
+.vp-big svg{width:32px;height:32px;margin-left:4px;fill:currentColor}
+.vp.started .vp-big{display:none}
+.vp-bar{position:absolute;left:0;right:0;bottom:0;display:none;align-items:center;gap:6px;padding:28px 10px 6px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;font-size:13px;font-variant-numeric:tabular-nums;transition:opacity .2s}
+.vp.started .vp-bar{display:flex}
+.vp.idle .vp-bar{opacity:0;pointer-events:none}.vp.idle{cursor:none}
+.vp-bar button{flex:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+.vp-bar svg{width:22px;height:22px;fill:currentColor}
+.vp input[type=range]{accent-color:#5cc46a;height:24px;margin:0;cursor:pointer;min-width:0}
+.vp-seek{flex:1 1 0}.vp-vol{width:80px;flex:none}
+.vp-time{flex:none;white-space:nowrap}
+.vp-wait{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:4px solid rgba(255,255,255,.25);border-top-color:#fff;animation:vps .8s linear infinite;display:none;pointer-events:none}
+.vp.wait .vp-wait{display:block}
+@keyframes vps{to{transform:rotate(360deg)}}
+.vp-err{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;background:rgba(11,36,22,.94);color:#fff}
+.vp-err a{color:#8fe39b;margin-left:6px}
+.vp:fullscreen{max-width:none;aspect-ratio:auto;width:100%;height:100%;border-radius:0;margin:0}
+@media (max-width:600px){.vsec{padding-top:32px}.vp{margin:20px -16px 0;border-radius:12px}.vp .vp-big{width:52px;height:52px}.vp-big svg{width:22px;height:22px}.vp-vol{display:none}.vp-bar{gap:2px;padding:20px 4px 2px;font-size:12px}.vp-bar button{width:36px}}
+@media (pointer:coarse){.vp-vol{display:none}}
 </style>
 <link rel="canonical" href="https://anideck.github.io/">
 <meta property="og:url" content="https://anideck.github.io/">
 <meta property="og:image" content="https://anideck.github.io/assets/og-34522cb1.png">
-<meta name="x-build" content="02fc767f9506">
+<meta name="x-build" content="30ae933f9bfc">
 </head>
 <body>
 <a class="skip" href="#features">К содержимому</a>
@@ -196,7 +222,24 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #12
 <p class="k" id="heroBadge">Данные из Shikimori. Плеер и источники — на выбор.</p>
 <h1 class="u7" id="heroTitle">Anideck — твоё приложение для просмотра аниме</h1>
 <p class="m u8" id="heroLead">Весь каталог, персонажи и синхронизация твоих списков работают через Shikimori, а видео подтягивается из внешних источников с кучей озвучек и сабов. Смотри на ТВ, ПК, телефоне и планшете, скачивай серии и не думай об учёте.</p>
-<div class="u9"><a class="b" href="#platforms">Выбрать устройство</a><a class="b o" href="#features">Все возможности</a></div>
+<div class="u9"><a class="b" href="#platforms">Выбрать устройство</a><a class="b o" href="#video">Смотреть видео</a><a class="b o" href="#features">Все возможности</a></div>
+</section>
+<section id="video" class="w vsec">
+<h2>Anideck за 50 секунд</h2>
+<div class="vp" id="vp" tabindex="0" role="group" aria-label="Видеоплеер: обзор Anideck">
+<video src="img/video/anideck-promo.mp4" poster="img/video/anideck-promo.webp" preload="none" playsinline controls></video>
+<button type="button" class="vp-big" aria-label="Смотреть видео" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+<div class="vp-wait" aria-hidden="true"></div>
+<div class="vp-bar" hidden>
+<button type="button" class="vp-play" aria-label="Пауза"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+<input type="range" class="vp-seek" min="0" max="1000" value="0" aria-label="Перемотка">
+<span class="vp-time">0:00 / 0:50</span>
+<button type="button" class="vp-mute" aria-label="Выключить звук"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+<input type="range" class="vp-vol" min="0" max="100" value="100" aria-label="Громкость">
+<button type="button" class="vp-full" aria-label="Во весь экран"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z"/></svg></button>
+</div>
+<div class="vp-err" hidden>Видео не загрузилось.<a href="img/video/anideck-promo.mp4">Открыть файл</a></div>
+</div>
 </section>
 <section id="screens" class="w u10">
 <p class="k">Anideck на четырёх экранах</p>
@@ -378,6 +421,59 @@ document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')
 (function(){var g=document.getElementById('screens');if(!g||!('IntersectionObserver'in window))return;var done=0;
 function warm(){if(done)return;done=1;g.querySelectorAll('img.sc,img.frm').forEach(function(i){var x=new Image();x.decoding='async';x.src=i.getAttribute('src')})}
 new IntersectionObserver(function(e,o){if(e[0].isIntersecting){warm();o.disconnect()}},{rootMargin:'600px 0px'}).observe(g)})();
+</script>
+<script>
+(()=>{
+const box=document.getElementById('vp');if(!box)return;
+const q=s=>box.querySelector(s),v=q('video'),big=q('.vp-big'),bar=q('.vp-bar'),play=q('.vp-play'),seek=q('.vp-seek'),time=q('.vp-time'),mute=q('.vp-mute'),vol=q('.vp-vol'),full=q('.vp-full'),err=q('.vp-err');
+const icon=(b,d)=>b.querySelector('path').setAttribute('d',d);
+const PLAY='M8 5v14l11-7z',PAUSE='M6 5h4v14H6zm8 0h4v14h-4z',SND=mute.querySelector('path').getAttribute('d'),OFF='M3 9v6h4l5 5V4L7 9zm11 .4 1.4-1.4L18 10.600 20.600 8 22 9.4 19.400 12l2.600 2.600-1.4 1.4L18 13.400 15.400 16 14 14.600l2.600-2.600z';
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const dur=()=>v.duration||50.5;
+let timer,seeking=false;
+v.controls=false;big.hidden=false;bar.hidden=false;
+function wake(){box.classList.remove('idle');clearTimeout(timer);if(!v.paused)timer=setTimeout(()=>{if(!bar.contains(document.activeElement)||!document.activeElement.matches(':focus-visible'))box.classList.add('idle')},2500)}
+function toggle(){if(v.paused||v.ended){const p=v.play();if(p)p.catch(()=>{})}else v.pause()}
+function paint(){if(!seeking)seek.value=v.currentTime/dur()*1000;time.textContent=fmt(v.currentTime)+' / '+fmt(dur())}
+function state(){icon(play,v.paused?PLAY:PAUSE);play.setAttribute('aria-label',v.paused?'Смотреть':'Пауза');wake()}
+function sound(){const off=v.muted||!v.volume;icon(mute,off?OFF:SND);mute.setAttribute('aria-label',off?'Включить звук':'Выключить звук');vol.value=off?0:v.volume*100}
+function fullscreen(){
+  if(document.fullscreenElement)document.exitFullscreen();
+  else if(box.requestFullscreen)box.requestFullscreen().catch(()=>{});
+  else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();
+}
+big.addEventListener('click',()=>{toggle();box.focus({preventScroll:true})});
+play.addEventListener('click',toggle);
+/* на тач-экране первый тап только показывает панель */
+let hidden=false,touch=false;
+v.addEventListener('pointerdown',e=>{hidden=box.classList.contains('idle');touch=e.pointerType==='touch'});
+v.addEventListener('click',()=>{if(touch&&hidden){wake();return}toggle();wake()});
+v.addEventListener('dblclick',()=>{if(!touch)fullscreen()});
+full.addEventListener('click',fullscreen);
+mute.addEventListener('click',()=>{if(v.muted||!v.volume){v.muted=false;if(!v.volume)v.volume=1}else v.muted=true});
+vol.addEventListener('input',()=>{v.volume=vol.value/100;v.muted=!+vol.value});
+seek.addEventListener('input',()=>{seeking=true;v.currentTime=seek.value/1000*dur();wake()});
+seek.addEventListener('change',()=>{seeking=false});
+v.addEventListener('play',()=>{box.classList.add('started');state()});
+v.addEventListener('pause',state);
+v.addEventListener('timeupdate',paint);
+v.addEventListener('volumechange',sound);
+v.addEventListener('waiting',()=>box.classList.add('wait'));
+['playing','canplay','pause','seeked'].forEach(n=>v.addEventListener(n,()=>box.classList.remove('wait')));
+v.addEventListener('error',()=>{box.classList.remove('wait');err.hidden=false});
+box.addEventListener('pointermove',wake);
+box.addEventListener('focusin',wake);
+box.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.code,onCtl=e.target.matches('button,input');
+  if(k==='KeyK'||(k==='Space'&&!onCtl))toggle();
+  else if(k==='KeyF')fullscreen();
+  else if(k==='KeyM')mute.click();
+  else if((k==='ArrowLeft'||k==='ArrowRight')&&e.target!==vol&&e.target!==seek){if(box.classList.contains('started'))v.currentTime=Math.min(dur(),Math.max(0,v.currentTime+(k==='ArrowLeft'?-5:5)))}
+  else return;
+  e.preventDefault();wake();
+});
+})();
 </script>
 </body>
 </html>
