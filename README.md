@@ -7,6 +7,8 @@
 
 **Сайт:** https://anideck.github.io/ · **Скачать:** [Releases](../../releases) · **Telegram:** https://t.me/anideck_app
 
+https://github.com/user-attachments/assets/afb9e7fb-a13d-4858-b3a1-ff64570911b4
+
 ## Что умеет
 
 - **Списки Shikimori** на всех устройствах: смотришь, а прогресс сам попадает в список.
@@ -44,6 +46,11 @@
 ## Как делалось
 
 Проект сделан при помощи Claude (Anthropic).
+
+## Обратная связь
+
+Баги, идеи, нехватка озвучки или тайтла: [Issues](../../issues).
+Pull request'ы не принимаются: проект ведёт один автор.
 
 ## Обратная связь
 
